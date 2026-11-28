@@ -1,7 +1,7 @@
 ---
-import "@fontsource-variable/manrope";
-import "@fontsource/dm-mono/400.css";
-import "@fontsource/dm-mono/500.css";
+import "@fontsource-variable/inter-tight";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource-variable/geist-mono";
 import "../styles/global.css";
 import SEO from "../components/SEO.astro";
 import type { Props as SEOProps } from "../components/SEO.astro";
@@ -23,7 +23,7 @@ const lang = getLangFromUrl(Astro.url);
         if (storedTheme === "light") {
           document.documentElement.setAttribute("data-theme", "light");
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", "#f5f7fa");
+          if (meta) meta.setAttribute("content", "#fafafa");
         }
       } catch (e) {}
     </script>
@@ -36,16 +36,6 @@ const lang = getLangFromUrl(Astro.url);
     />
   </head>
   <body>
-    <div class="noise fixed inset-0 pointer-events-none z-20 opacity-[0.025]">
-    </div>
-    <div
-      class="fixed -z-10 w-[420px] h-[420px] rounded-full opacity-10 blur-[100px] pointer-events-none top-[8%] -right-[180px] bg-[#2563eb]"
-    >
-    </div>
-    <div
-      class="fixed -z-10 w-[420px] h-[420px] rounded-full opacity-10 blur-[100px] pointer-events-none bottom-[8%] -left-[200px] bg-[#0ea5e9]"
-    >
-    </div>
 
     <slot />
 
@@ -63,7 +53,7 @@ const lang = getLangFromUrl(Astro.url);
             }
           });
         },
-        { threshold: 0.08 },
+        { threshold: 0.01 },
       );
 
       revealTargets.forEach((el) => {

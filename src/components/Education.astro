@@ -11,23 +11,20 @@ const entries = [
     org: "Université de Sciences et Techniques, Besançon",
     tagCount: 6,
     logo: "/images/logos/university_logo.png",
-    // Solid black wordmark — invisible on dark without inverting it.
-    invertOnDark: true,
   },
   {
     org: "Expleo",
     tagCount: 5,
     logo: "/images/logos/expleo_logo.png",
-    invertOnDark: false,
   },
 ];
 ---
 
 <section
-  class="max-w-content mx-auto px-6 py-24 md:py-36 scroll-mt-28"
+  class="max-w-content mx-auto px-6 py-24 md:py-32 scroll-mt-24"
   id="education"
 >
-  <SectionIntro index="03" i18nKey="education" />
+  <SectionIntro i18nKey="education" />
 
   <div
     class="timeline relative border-t border-border md:before:content-[''] md:before:absolute md:before:left-[180px] md:before:top-0 md:before:bottom-0 md:before:w-px md:before:bg-border"
@@ -40,18 +37,18 @@ const entries = [
             class="md:grid grid-cols-timeline min-h-72 border-b border-border"
             data-reveal
           >
-            <div
-              class="pt-8 font-mono text-xs tracking-label text-blue md:pr-8 md:flex md:h-full md:flex-col md:text-right"
-            >
-              {t(`education.entries.${i}.date`)}
-              <div class="mt-4 flex flex-1 items-center justify-center">
+            <!-- Same treatment as the Arrive header: the date and logo stay
+                 in view while the entry scrolls past, and the logo keeps its
+                 brand colours on light but turns white on dark. -->
+            <div class="pt-8 md:pr-8">
+              <div class="md:sticky md:top-28 flex flex-row md:flex-col items-center md:items-end gap-4 md:gap-5">
+                <p class="label-caps text-accent">
+                  {t(`education.entries.${i}.date`)}
+                </p>
                 <img
                   src={entry.logo}
                   alt={entry.org}
-                  class:list={[
-                    "h-20 w-auto max-w-[150px] object-contain",
-                    entry.invertOnDark && "invert theme-light:invert-0",
-                  ]}
+                  class="h-12 md:h-14 w-auto max-w-[140px] object-contain brightness-0 invert theme-light:filter-none"
                   loading="lazy"
                   decoding="async"
                 />
@@ -59,14 +56,14 @@ const entries = [
             </div>
             <div class="timeline-content relative pt-2 pb-10 md:pt-8 md:pl-12 md:pr-0">
               <div class="flex justify-between gap-5 mb-5">
-                <span class="font-mono text-xs tracking-label text-blue">
+                <span class="label-caps text-accent">
                   {t(`education.entries.${i}.kind`)}
                 </span>
-                <span class="font-mono text-xs tracking-label text-dim">
+                <span class="label-caps text-dim">
                   {t(`education.entries.${i}.location`)}
                 </span>
               </div>
-              <h3 class="mt-0 mb-1 text-3xl tracking-title font-bold">
+              <h3 class="mt-0 mb-1 text-2xl md:text-3xl tracking-title font-semibold">
                 {t(`education.entries.${i}.title`)}
               </h3>
               <p class="text-text text-base md:text-lg font-semibold">{entry.org}</p>

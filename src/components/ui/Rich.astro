@@ -1,0 +1,12 @@
+---
+// Renders copy where `*phrase*` marks the emphasised part of a heading,
+// set in the italic serif (see .accent-serif in global.css).
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const parts = text.split(/\*(.+?)\*/g);
+---
+
+{parts.map((part, i) => (i % 2 ? <em class="accent-serif">{part}</em> : part))}

@@ -1,33 +1,538 @@
 ---
-import CtaButton from "./ui/CtaButton.astro";
 import Eyebrow from "./ui/Eyebrow.astro";
-import { EMAIL_HREF } from "../data/contact";
+import { BOOKING, BOOKING_FORM, EMAIL_PARTS, LINKS } from "../data/contact";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+const steps = [0, 1, 2].map((i) => t(`contact.steps.${i}`));
+
+// With an access key the request is sent from the page; without one the
+// widget hands it to the visitor's mail app, and says so once it's done.
+const sendsDirectly = Boolean(BOOKING_FORM.accessKey);
+
+// Everything the booking script needs, handed over as one JSON blob so the
+// script stays language-agnostic.
+const bookingData = JSON.stringify({
+  lang,
+  config: BOOKING,
+  form: BOOKING_FORM,
+  email: EMAIL_PARTS,
+  text: {
+    mailSubject: t("contact.booking.mailSubject"),
+    mailIntro: t("contact.booking.mailIntro"),
+    name: t("contact.booking.name"),
+    company: t("contact.booking.company"),
+    email: t("contact.booking.email"),
+    copied: t("contact.email.copied"),
+    copy: t("contact.email.copy"),
+    empty: t("contact.booking.empty"),
+    sending: t("contact.booking.sending"),
+  },
+});
+
+const label = "text-sm font-medium text-muted";
+const field =
+  "w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-dim transition-colors focus:border-accent focus:outline-none";
 ---
 
 <section
-  class="relative max-w-content mx-auto px-6 py-24 md:py-36 min-h-[680px] flex flex-col items-start justify-center overflow-hidden scroll-mt-28"
+  class="relative max-w-content mx-auto px-6 py-24 md:py-32 scroll-mt-24"
   id="contact"
 >
-  <div
-    class="absolute w-[700px] h-[400px] left-[10%] top-[30%] bg-[radial-gradient(ellipse,rgba(37,99,235,0.2),transparent_65%)] blur-2xl pointer-events-none"
-  >
-  </div>
-  <div class="relative z-10">
-    <Eyebrow index="05" i18nKey="contact" />
-    <h2
-      class="max-w-4xl text-h2 leading-heading-tight tracking-heading font-bold mb-4"
-    >
-      {t("contact.titleLine1")} <em>{t("contact.titleLine2")}</em>
-    </h2>
-    <p class="max-w-xl text-muted text-base md:text-lg leading-body">
-      {t("contact.description")}
-    </p>
-    <CtaButton href={EMAIL_HREF} size="lg" class="mt-5">
-      {t("common.getInTouch")}
-    </CtaButton>
+  <div class="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-16 items-start">
+    <!-- Pitch, how it goes, and the e-mail fallback. Social links live in
+         the footer right below. -->
+    <div>
+      <Eyebrow i18nKey="contact" />
+      <h2 class="max-w-xl text-h2 leading-heading-tight tracking-heading font-semibold mb-5">
+        {t("contact.titleLine1")}
+        <span class="block accent-serif text-muted">{t("contact.titleLine2")}</span>
+      </h2>
+      <p class="max-w-lg text-muted text-base md:text-lg leading-body">
+        {t("contact.description")}
+      </p>
+
+      <ol class="mt-8 flex flex-col gap-3 max-w-lg">
+        {
+          steps.map((step) => (
+            <li class="flex items-start gap-3.5">
+              <svg
+                viewBox="0 0 24 24"
+                class="mt-1 size-5 shrink-0 text-accent"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              ><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              <span class="text-soft leading-body">{step}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="mt-10 pt-6 border-t border-border max-w-lg">
+        <p class={label + " mb-3"}>{t("contact.email.label")}</p>
+        <div class="flex flex-wrap items-center gap-2" data-email>
+          <button
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full border border-border-strong px-4 py-2 text-sm font-medium transition hover:bg-tint"
+            data-email-reveal
+          >
+            <span class="text-accent" aria-hidden="true">@</span>
+            {t("contact.email.reveal")}
+          </button>
+          <a
+            hidden
+            class="text-base text-text underline decoration-border-strong underline-offset-4 hover:decoration-accent"
+            data-email-link></a>
+          <button
+            hidden
+            type="button"
+            class="rounded-full border border-border px-3 py-1 text-xs text-muted transition hover:text-text hover:border-border-strong"
+            data-email-copy
+          >
+            {t("contact.email.copy")}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking widget. The month and its slots are drawn by the script. -->
+    <div class="card p-5 md:p-7" data-booking={bookingData}>
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-border">
+        <p class="flex items-center gap-2.5 font-semibold">
+          <span class="inline-flex size-8 items-center justify-center rounded-lg bg-accent/12 text-accent" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          </span>
+          {t("contact.booking.title")}
+        </p>
+        <span class="rounded-full bg-green/12 px-2.5 py-1 text-xs font-medium text-green">
+          {t("contact.booking.badge")}
+        </span>
+      </div>
+
+      <noscript>
+        <p class="pt-5 text-sm text-muted">
+          {t("contact.booking.noscript")}
+          <a class="text-accent underline" href={LINKS.linkedin}>LinkedIn</a>
+        </p>
+      </noscript>
+
+      <!-- Step 1: a day in the month, then a time. -->
+      <div data-step="pick" hidden class="pt-5 grid grid-cols-1 sm:grid-cols-[1fr_8.5rem] gap-6">
+        <div>
+          <div class="flex items-center justify-between">
+            <p class="font-semibold capitalize" data-month></p>
+            <span class="flex gap-1.5">
+              <button type="button" class="nav-btn" data-month-prev aria-label={t("contact.booking.prev")}>←</button>
+              <button type="button" class="nav-btn" data-month-next aria-label={t("contact.booking.next")}>→</button>
+            </span>
+          </div>
+          <div class="mt-4 grid grid-cols-7 gap-1 text-center text-xs text-dim" data-weekdays></div>
+          <div class="mt-1 grid grid-cols-7 gap-1" data-grid></div>
+        </div>
+
+        <div class="sm:border-l sm:border-border sm:pl-6">
+          <p class={label + " mb-3 first-letter:uppercase"} data-day-title>{t("contact.booking.slots")}</p>
+          <div class="grid grid-cols-3 sm:grid-cols-1 gap-2" data-slots></div>
+        </div>
+      </div>
+
+      <!-- Step 2: who's asking. -->
+      <form data-step="details" hidden class="pt-5 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-accent/10 px-4 py-3">
+          <p class="text-sm font-semibold text-accent" data-summary></p>
+          <button type="button" class="text-xs text-muted underline underline-offset-4 hover:text-text" data-change>
+            {t("contact.booking.change")}
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input class={field} name="name" autocomplete="name" required placeholder={t("contact.booking.name")} aria-label={t("contact.booking.name")} />
+          <input class={field} name="company" autocomplete="organization" placeholder={t("contact.booking.company")} aria-label={t("contact.booking.company")} />
+        </div>
+        <input class={field} type="email" name="email" autocomplete="email" required placeholder={t("contact.booking.email")} aria-label={t("contact.booking.email")} />
+        <textarea class={field + " min-h-24 resize-y"} name="message" rows="3" placeholder={t("contact.booking.message")} aria-label={t("contact.booking.message")}></textarea>
+        <!-- Honeypot: hidden from people, filled in by most spam bots. -->
+        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p hidden role="alert" class="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-soft leading-body" data-error>
+          {t("contact.booking.error")}{" "}
+          <a class="text-accent underline underline-offset-4" data-error-mail>{t("contact.booking.errorLink")}</a>
+        </p>
+        <button
+          type="submit"
+          class="group mt-1 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-accent-strong bg-accent-strong px-5 font-medium text-white transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70"
+        >
+          <span data-submit-label>{t("contact.booking.submit")}</span>
+          <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <!-- Step 3: request sent (or handed to the mail app, without a key). -->
+      <div data-step="sent" hidden class="pt-6 text-center">
+        <span class="mx-auto inline-flex size-11 items-center justify-center rounded-full bg-green/12 text-green" aria-hidden="true">✓</span>
+        <p class="mt-3 font-semibold focus:outline-none" tabindex="-1" data-sent-title>
+          {t(sendsDirectly ? "contact.booking.sentTitle" : "contact.booking.mailTitle")}
+        </p>
+        <p class="mt-1 text-sm text-muted leading-body max-w-sm mx-auto">
+          {t(sendsDirectly ? "contact.booking.sentText" : "contact.booking.mailText")}
+        </p>
+        <p class="mt-3 text-sm font-semibold text-accent" data-summary></p>
+        <button type="button" class="mt-4 text-xs text-muted underline underline-offset-4 hover:text-text" data-change>
+          {t("contact.booking.again")}
+        </button>
+      </div>
+
+      <p class="mt-5 pt-4 border-t border-border text-xs leading-relaxed text-dim">
+        {t("contact.booking.note")}
+      </p>
+    </div>
   </div>
 </section>
+
+<style>
+  .nav-btn {
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    transition: color 150ms, border-color 150ms, opacity 150ms;
+  }
+  .nav-btn:hover:not(:disabled) {
+    color: var(--color-text);
+    border-color: var(--color-border-strong);
+  }
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+</style>
+
+<script>
+  type Config = {
+    timeZone: string;
+    durationMinutes: number;
+    weekdays: number[];
+    slots: string[];
+    minNoticeHours: number;
+    horizonDays: number;
+  };
+  type Data = {
+    lang: string;
+    config: Config;
+    form: { endpoint: string; accessKey: string };
+    email: { user: string; domain: string };
+    text: Record<string, string>;
+  };
+
+  const reverse = (s: string) => [...s].reverse().join("");
+  const addressOf = (data: Data) =>
+    `${reverse(data.email.user)}@${reverse(data.email.domain)}`;
+
+  const bookingRoot = document.querySelector<HTMLElement>("[data-booking]");
+  const data: Data | null = bookingRoot
+    ? JSON.parse(bookingRoot.dataset.booking!)
+    : null;
+
+  // ---- E-mail: assembled only when asked for -----------------------------
+  document.querySelectorAll<HTMLElement>("[data-email]").forEach((root) => {
+    if (!data) return;
+    const reveal = root.querySelector<HTMLButtonElement>("[data-email-reveal]")!;
+    const link = root.querySelector<HTMLAnchorElement>("[data-email-link]")!;
+    const copy = root.querySelector<HTMLButtonElement>("[data-email-copy]")!;
+
+    reveal.addEventListener("click", () => {
+      const address = addressOf(data);
+      link.href = `mailto:${address}`;
+      link.textContent = address;
+      reveal.hidden = true;
+      link.hidden = false;
+      copy.hidden = !navigator.clipboard;
+      link.focus();
+    });
+
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(link.textContent ?? "");
+        copy.textContent = data.text.copied;
+        setTimeout(() => (copy.textContent = data.text.copy), 1600);
+      } catch {
+        /* Clipboard refused: the address is on screen anyway. */
+      }
+    });
+  });
+
+  // ---- Booking ------------------------------------------------------------
+  // Wall-clock time in `timeZone` → the matching instant.
+  const zonedTime = (y: number, m: number, d: number, hh: number, mm: number, timeZone: string) => {
+    const guess = Date.UTC(y, m - 1, d, hh, mm);
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone,
+        hourCycle: "h23",
+        year: "numeric",
+        month: "numeric",
+        day: "numeric",
+        hour: "numeric",
+        minute: "numeric",
+      })
+        .formatToParts(guess)
+        .map((p) => [p.type, Number(p.value)]),
+    );
+    const seen = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
+    return new Date(guess - (seen - guess));
+  };
+
+  const todayIn = (timeZone: string) => {
+    const [y, m, d] = new Intl.DateTimeFormat("en-CA", { timeZone })
+      .format(new Date())
+      .split("-")
+      .map(Number);
+    return { y, m, d };
+  };
+
+  // Calendar days are handled as UTC noon dates, so date arithmetic never
+  // trips over the visitor's own time zone or DST.
+  const keyOf = (d: Date) => d.toISOString().slice(0, 10);
+
+  /** Bookable days → their slots, within the horizon. */
+  const availability = (config: Config) => {
+    const { y, m, d } = todayIn(config.timeZone);
+    const earliest = Date.now() + config.minNoticeHours * 3600_000;
+    const days = new Map<string, Date[]>();
+    for (let i = 0; i <= config.horizonDays; i++) {
+      const date = new Date(Date.UTC(y, m - 1, d + i, 12));
+      if (!config.weekdays.includes(date.getUTCDay() || 7)) continue;
+      const slots = config.slots
+        .map((hm) => {
+          const [hh, mm] = hm.split(":").map(Number);
+          return zonedTime(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate(), hh, mm, config.timeZone);
+        })
+        .filter((slot) => slot.getTime() >= earliest);
+      if (slots.length) days.set(keyOf(date), slots);
+    }
+    return { today: keyOf(new Date(Date.UTC(y, m - 1, d, 12))), days };
+  };
+
+  if (bookingRoot && data) {
+    const root = bookingRoot;
+    const { config, lang, text } = data;
+    const locale = lang === "fr" ? "fr-FR" : "en-GB";
+    const { today, days } = availability(config);
+    const keys = [...days.keys()];
+
+    const fmtUtc = (d: Date, opts: Intl.DateTimeFormatOptions) =>
+      new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...opts }).format(d);
+    const fmtTime = (d: Date) =>
+      new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" }).format(d);
+    const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+    const fmtSlot = (d: Date) => {
+      const end = new Date(d.getTime() + config.durationMinutes * 60_000);
+      const day = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(d);
+      return `${capitalize(day)} · ${fmtTime(d)}–${fmtTime(end)}`;
+    };
+
+    const steps = {
+      pick: root.querySelector<HTMLElement>('[data-step="pick"]')!,
+      details: root.querySelector<HTMLFormElement>('[data-step="details"]')!,
+      sent: root.querySelector<HTMLElement>('[data-step="sent"]')!,
+    };
+    const monthEl = root.querySelector<HTMLElement>("[data-month]")!;
+    const gridEl = root.querySelector<HTMLElement>("[data-grid]")!;
+    const slotsEl = root.querySelector<HTMLElement>("[data-slots]")!;
+    const dayTitle = root.querySelector<HTMLElement>("[data-day-title]")!;
+    const prev = root.querySelector<HTMLButtonElement>("[data-month-prev]")!;
+    const next = root.querySelector<HTMLButtonElement>("[data-month-next]")!;
+
+    // Weekday initials, Monday first (1 Jan 2024 was a Monday).
+    root.querySelector("[data-weekdays]")!.replaceChildren(
+      ...Array.from({ length: 7 }, (_, i) => {
+        const span = document.createElement("span");
+        span.className = "py-1";
+        span.textContent = fmtUtc(new Date(Date.UTC(2024, 0, 1 + i, 12)), { weekday: "short" }).replace(".", "");
+        return span;
+      }),
+    );
+
+    // Months shown: from this month to the one holding the last open day.
+    const monthStart = (key: string) => new Date(`${key.slice(0, 7)}-01T12:00:00Z`);
+    const firstMonth = monthStart(today);
+    const lastMonth = monthStart(keys[keys.length - 1] ?? today);
+    let month = monthStart(keys[0] ?? today);
+    let selected: string | null = keys[0] ?? null;
+    let chosen: Date | null = null;
+
+    const show = (name: keyof typeof steps) => {
+      Object.entries(steps).forEach(([key, el]) => (el.hidden = key !== name));
+      root.querySelectorAll<HTMLElement>("[data-summary]").forEach((el) => {
+        el.textContent = chosen ? fmtSlot(chosen) : "";
+      });
+    };
+
+    const submitButton = steps.details.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const submitLabel = submitButton.querySelector<HTMLElement>("[data-submit-label]")!;
+    const errorEl = steps.details.querySelector<HTMLElement>("[data-error]")!;
+    const errorMail = errorEl.querySelector<HTMLAnchorElement>("[data-error-mail]")!;
+    const idleLabel = submitLabel.textContent;
+    const setSending = (sending: boolean) => {
+      submitButton.disabled = sending;
+      submitLabel.textContent = sending ? text.sending : idleLabel;
+    };
+
+    const renderMonth = () => {
+      monthEl.textContent = fmtUtc(month, { month: "long", year: "numeric" });
+      const y = month.getUTCFullYear();
+      const m = month.getUTCMonth();
+      const lead = (month.getUTCDay() + 6) % 7;
+      const length = new Date(Date.UTC(y, m + 1, 0, 12)).getUTCDate();
+
+      const cells: HTMLElement[] = Array.from({ length: lead }, () => document.createElement("span"));
+      for (let d = 1; d <= length; d++) {
+        const key = keyOf(new Date(Date.UTC(y, m, d, 12)));
+        const open = days.has(key);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = String(d);
+        b.disabled = !open;
+        b.setAttribute("aria-pressed", String(key === selected));
+        b.className = [
+          "relative aspect-square rounded-xl text-sm tabular-nums transition",
+          open
+            ? "font-semibold text-text bg-accent/10 hover:bg-accent/20 aria-pressed:bg-accent-strong aria-pressed:text-white"
+            : "text-dim/60 cursor-default",
+          key === today ? "ring-1 ring-inset ring-border-strong" : "",
+        ].join(" ");
+        if (open) {
+          b.addEventListener("click", () => {
+            selected = key;
+            render();
+          });
+        }
+        cells.push(b);
+      }
+      gridEl.replaceChildren(...cells);
+      prev.disabled = month.getTime() <= firstMonth.getTime();
+      next.disabled = month.getTime() >= lastMonth.getTime();
+    };
+
+    const renderSlots = () => {
+      const slots = selected ? days.get(selected) ?? [] : [];
+      dayTitle.textContent = selected
+        ? fmtUtc(new Date(`${selected}T12:00:00Z`), { weekday: "long", day: "numeric", month: "short" })
+        : text.empty;
+      slotsEl.replaceChildren(
+        ...slots.map((slot) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className =
+            "rounded-xl border border-border px-3 py-2.5 text-sm font-medium tabular-nums transition hover:border-accent hover:text-accent";
+          b.textContent = fmtTime(slot);
+          b.addEventListener("click", () => {
+            chosen = slot;
+            show("details");
+            steps.details.querySelector<HTMLInputElement>("input")?.focus();
+          });
+          return b;
+        }),
+      );
+    };
+
+    const render = () => {
+      renderMonth();
+      renderSlots();
+    };
+
+    const goMonth = (delta: number) => {
+      month = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + delta, 1, 12));
+      const prefix = keyOf(month).slice(0, 7);
+      selected = keys.find((k) => k.startsWith(prefix)) ?? null;
+      render();
+    };
+    prev.addEventListener("click", () => goMonth(-1));
+    next.addEventListener("click", () => goMonth(1));
+
+    root.querySelectorAll("[data-change]").forEach((b) =>
+      b.addEventListener("click", () => {
+        chosen = null;
+        errorEl.hidden = true;
+        show("pick");
+      }),
+    );
+
+    const done = () => {
+      steps.details.reset();
+      show("sent");
+      root.querySelector<HTMLElement>("[data-sent-title]")!.focus();
+    };
+
+    steps.details.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!chosen || submitButton.disabled) return;
+      const form = new FormData(steps.details);
+      const slot = fmtSlot(chosen);
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      // French puts a space before the colon.
+      const sep = lang === "fr" ? " : " : ": ";
+      const body = [
+        text.mailIntro,
+        `${slot} (${zone})`,
+        "",
+        `${text.name}${sep}${form.get("name")}`,
+        form.get("company") ? `${text.company}${sep}${form.get("company")}` : "",
+        `${text.email}${sep}${form.get("email")}`,
+        "",
+        String(form.get("message") ?? ""),
+      ]
+        .filter((line, i, all) => line !== "" || all[i - 1] !== "")
+        .join("\n");
+      const subject = text.mailSubject.replace("{slot}", slot);
+      const mailto = `mailto:${addressOf(data)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      if (!data.form.accessKey) {
+        window.location.href = mailto;
+        done();
+        return;
+      }
+      // A bot ticked the hidden box: pretend it worked, send nothing.
+      if (form.get("botcheck")) return done();
+
+      errorEl.hidden = true;
+      setSending(true);
+      try {
+        const response = await fetch(data.form.endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: data.form.accessKey,
+            subject,
+            from_name: String(form.get("name")),
+            // Web3Forms sets it as Reply-To, so answering goes to the visitor.
+            email: String(form.get("email")),
+            message: body,
+          }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.success) throw new Error(result.message ?? response.statusText);
+        done();
+      } catch {
+        // Network or service failure: keep what they typed and offer the
+        // mail app with the same request filled in.
+        errorMail.href = mailto;
+        errorEl.hidden = false;
+      } finally {
+        setSending(false);
+      }
+    });
+
+    render();
+    show("pick");
+  }
+</script>
