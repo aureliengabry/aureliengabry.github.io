@@ -1,280 +1,177 @@
 ---
-import Eyebrow from "./ui/Eyebrow.astro";
-import DetailLabel from "./ui/DetailLabel.astro";
-import Icon from "./ui/Icon.astro";
-import DashboardMockup from "./visuals/DashboardMockup.astro";
-import targetIcon from "../icons/target.svg?raw";
-import personIcon from "../icons/person.svg?raw";
-import layersIcon from "../icons/layers.svg?raw";
-import chipIcon from "../icons/chip.svg?raw";
-import databaseIcon from "../icons/database.svg?raw";
+import SectionIntro from "./ui/SectionIntro.astro";
+import OnboardSchematic from "./visuals/OnboardSchematic.astro";
+import Rich from "./ui/Rich.astro";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const constraintCount = 4;
-const integrationItemCount = 4;
+// Five years of work grouped into four areas, one accordion row each: a
+// title, the figure (or key word) that carries the impact, and two
+// sentences. Copy
+// lives under `selectedWork.entry.cards.<i>.*`.
+// Which equipment of FIG. 1 each area is about: named in its panel, and lit
+// up in the figure while the area is open. The web tools run outside
+// the vehicle, so that card points to nothing.
+const PARTS = [["uce", "console", "validators"], ["validators"], ["avl", "bus"], []];
 
-// One icon per detail column so each reads as a distinct highlight.
-const detailIcons = {
-  challenge: targetIcon,
-  role: personIcon,
-  tech: layersIcon,
-  constraints: chipIcon,
-};
+const cards = [0, 1, 2, 3].map((i) => ({
+  parts: PARTS[i],
+  partsLabel: PARTS[i].map((part) => t(`selectedWork.parts.${part}`)).join(" · "),
+  kicker: t(`selectedWork.entry.cards.${i}.kicker`),
+  stat: t(`selectedWork.entry.cards.${i}.stat`),
+  statLabel: t(`selectedWork.entry.cards.${i}.statLabel`),
+  text: t(`selectedWork.entry.cards.${i}.text`),
+}));
 
-// The three components the architecture is built from, in reading order,
-// each tied to its physical unit.
-const architectureNodes = [
-  {
-    icon: targetIcon,
-    labelKey: "selectedWork.integration.nodes.0.label",
-    deviceKey: "selectedWork.integration.nodes.0.device",
-    tags: [4, 5, 3].map((i) =>
-      t(`selectedWork.integration.protocols.${i}.name`),
-    ),
-  },
-  {
-    icon: databaseIcon,
-    labelKey: "selectedWork.integration.nodes.1.label",
-    deviceKey: "selectedWork.integration.nodes.1.device",
-    tags: ["Python", "React", "Docker", "Linux / ARM"],
-  },
-  {
-    icon: chipIcon,
-    labelKey: "selectedWork.integration.nodes.2.label",
-    deviceKey: "selectedWork.integration.nodes.2.device",
-    tags: [0, 1, 2].map((i) =>
-      t(`selectedWork.integration.protocols.${i}.name`),
-    ),
-  },
+// Tools used on the project, from the interfaces down to the hardware,
+// then testing and AI tooling (same order as the Expertise section).
+const stack = [
+  "React",
+  "Falcon",
+  "SQLAlchemy",
+  "Python",
+  "Docker",
+  "Linux / ARM",
+  "ITxPT",
+  "MQTT",
+  "SNMP",
+  "Avahi / Zeroconf",
+  "EEPROM",
+  "/dev/watchdog",
+  "pytest",
+  "Jenkins",
+  "Claude Code",
 ];
 ---
 
 <section
-  class="max-w-content mx-auto px-6 pt-24 pb-24 md:pt-36 md:pb-36 scroll-mt-28"
+  class="max-w-content mx-auto px-6 pt-24 pb-24 md:pt-32 md:pb-32 scroll-mt-24"
   id="work"
 >
-  <div class="md:grid grid-cols-2 gap-20 items-end max-w-none mb-12">
-    <div>
-      <Eyebrow index="02" i18nKey="selectedWork" />
-      <h2 class="text-h2 leading-heading-tight tracking-heading font-bold mb-4">
-        {t("selectedWork.heading")}
-      </h2>
-    </div>
-    <p class="text-muted text-base md:text-lg leading-body self-end">
-      {t("selectedWork.description")}
-    </p>
-  </div>
+  <SectionIntro i18nKey="selectedWork" />
 
-  <article class="project">
-    <div
-      class="flex justify-between items-center font-mono text-xs tracking-label text-dim border-b border-border pb-4"
-    >
-      <span>{t("selectedWork.meta")}</span>
-      <span>{t("selectedWork.tags")}</span>
-    </div>
-    <div class="flex justify-between items-end mt-10 mb-10 md:mb-16">
-      <h3
-        class="text-[calc(var(--text-h2)*1.25)] leading-display tracking-heading font-bold"
-      >
-        {t("selectedWork.titleLead")} <em>{t("selectedWork.titleEm")}</em>
+  <article class="work-entry">
+    <!-- Company, role and project on one line, so the figure and the cards
+         below get the full width. -->
+    <header class="flex flex-wrap items-center gap-x-6 gap-y-3 pb-6 border-b border-border">
+      <h3>
+        <!-- Purple brand wordmark; flattened to white on the dark theme,
+             where the purple would be too dark to read. -->
+        <img
+          src="/images/logos/arrive_wordmark.png"
+          alt={t("selectedWork.entry.company")}
+          width="378"
+          height="108"
+          class="h-9 md:h-10 w-auto brightness-0 invert theme-light:filter-none"
+          loading="lazy"
+          decoding="async"
+        />
       </h3>
-    </div>
-
-    <!-- Placed before the dashboard so the reader has context (the
-         challenge, the role) before a screen full of numbers. -->
-    <div
-      class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-7 md:gap-x-0 md:divide-x md:divide-border"
-    >
-      <div class="md:pr-8">
-        <div class="flex items-center gap-3 mb-4">
-          <span
-            class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-border bg-tint text-blue shrink-0"
-          >
-            <Icon svg={detailIcons.challenge} class="w-5 h-5" />
-          </span>
-          <h4 class="text-base md:text-lg font-bold">
-            {t("selectedWork.details.challengeLabel")}
-          </h4>
-        </div>
-        <p class="text-muted text-base md:text-lg leading-body">
-          {t("selectedWork.details.challenge")}
-        </p>
-      </div>
-      <div class="md:pl-8">
-        <div class="flex items-center gap-3 mb-4">
-          <span
-            class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-border bg-tint text-blue shrink-0"
-          >
-            <Icon svg={detailIcons.role} class="w-5 h-5" />
-          </span>
-          <h4 class="text-base md:text-lg font-bold">
-            {t("selectedWork.details.roleLabel")}
-          </h4>
-        </div>
-        <p class="text-muted text-base md:text-lg leading-body">
-          {t("selectedWork.details.role")}
-        </p>
-      </div>
-    </div>
-
-    <!-- Hidden below md to match DashboardMockup, which is hidden md:block too. -->
-    <div class="hidden md:block md:mt-16">
-      <p class="text-muted text-base md:text-lg leading-body">
-        {t("selectedWork.dashboardIntro")}
+      <p class="text-base md:text-lg font-medium text-soft">{t("selectedWork.entry.role")}</p>
+      <p class="rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted">
+        {t("selectedWork.entry.context")}
       </p>
-      <div class="mt-4">
-        <DashboardMockup />
-      </div>
-    </div>
+      <p class="label-caps text-dim sm:ml-auto">{t("selectedWork.entry.dates")}</p>
+    </header>
 
-    <!-- Short labelled items instead of one dense paragraph, so each part
-         of the stack is scannable on its own. -->
-    <div class="mt-10 md:mt-16 pt-10 border-t border-border">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-        <div>
-          <div class="flex items-center gap-3 mb-4">
-            <span
-              class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-border bg-tint text-blue shrink-0"
-            >
-              <Icon svg={detailIcons.tech} class="w-5 h-5" />
-            </span>
-            <DetailLabel
-              i18nKey="selectedWork.integration.label"
-              class="mb-0"
-            />
-          </div>
-          <h4
-            class="mb-4 text-2xl md:text-[28px] leading-heading tracking-subheading font-bold"
-          >
-            {t("selectedWork.integration.heading")}
-          </h4>
-          <div class="flex flex-col gap-5">
-            {
-              Array.from({ length: integrationItemCount }, (_, i) => (
-                <div>
-                  <DetailLabel
-                    i18nKey={`selectedWork.integration.items.${i}.label`}
-                    class="mb-1"
-                  />
-                  <p class="text-muted text-base md:text-lg leading-body">
-                    {t(`selectedWork.integration.items.${i}.description`)}
-                  </p>
+    <p class="mt-6 max-w-3xl text-base md:text-lg leading-body text-soft">
+      {t("selectedWork.entry.summary")}
+    </p>
+
+    <!-- The four areas as an accordion next to FIG. 1: one open at a time
+         (native <details name>), and the open one lights up its equipment
+         in the figure. Below lg the figure comes first. -->
+    <div class="mt-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-x-12 gap-y-8">
+      <!-- No frame: the drawing has its own floor and shadows. Centred
+           against the accordion, whose height changes as rows open. -->
+      <div class="lg:order-2 lg:self-center">
+        <OnboardSchematic />
+      </div>
+
+      <div class="lg:order-1 lg:self-start">
+        <p class="mb-4 text-xl md:text-2xl font-semibold tracking-heading leading-heading">
+          <Rich text={t("selectedWork.highlights")} />
+        </p>
+
+        <div class="border-b border-border">
+          {
+            cards.map((card, i) => (
+              <details
+                name="work-areas"
+                open={i === 0}
+                class="work-area group border-t border-border"
+                data-parts={card.parts.join(" ") || undefined}
+              >
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg md:text-xl font-semibold transition-colors hover:text-accent group-open:text-accent">
+                  {card.kicker}
+                  <span
+                    class="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-border text-muted transition-transform duration-300 group-open:rotate-90 group-open:border-accent/50 group-open:text-accent"
+                    aria-hidden="true"
+                  >
+                    <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </span>
+                </summary>
+                <div class="pb-6">
+                  <p class="text-3xl md:text-4xl font-semibold tracking-title leading-none">{card.stat}</p>
+                  <p class="mt-2 text-sm text-dim">{card.statLabel}</p>
+                  <p class="mt-4 text-sm md:text-base leading-body text-muted">{card.text}</p>
+                  {card.parts.length > 0 && (
+                    <p class="mt-4 font-mono text-[11px] uppercase tracking-wide text-dim">
+                      FIG. 1 · {card.partsLabel}
+                    </p>
+                  )}
                 </div>
-              ))
-            }
-          </div>
-        </div>
-
-        <!-- Panel sized to its own content (w-fit), not the full column,
-             so the frame hugs the diagram instead of the empty column width. -->
-        <div class="flex justify-center">
-          <div class="glass rounded-2xl p-4 md:p-5 w-fit">
-            <div class="flex items-center justify-center gap-2 mb-5">
-              <span class="h-px w-8 bg-border" aria-hidden="true" />
-              <span class="font-mono text-xs font-semibold tracking-widest text-blue">
-                ITxPT
-              </span>
-              <span class="text-dim text-xs md:text-sm">
-                {t("selectedWork.integration.badge")}
-              </span>
-              <span class="h-px w-8 bg-border" aria-hidden="true" />
-            </div>
-            <div class="flex flex-col gap-2">
-              {
-                architectureNodes.map((node, i) => (
-                  <>
-                    {i > 0 && (
-                      <div
-                        class="flex items-center justify-center text-blue text-xl"
-                        aria-hidden="true"
-                      >
-                        ↓
-                      </div>
-                    )}
-                    <div class="px-3 py-2 text-center">
-                      <div class="flex justify-center mb-3">
-                        <span class="inline-flex items-center justify-center w-12 h-12 rounded-lg border border-border bg-tint text-blue">
-                          <Icon svg={node.icon} class="w-6 h-6" />
-                        </span>
-                      </div>
-                      <strong class="block text-base md:text-lg font-bold">
-                        {t(node.labelKey)}
-                      </strong>
-                      <span class="block mt-0.5 font-mono text-xs md:text-sm text-blue">
-                        {t(node.deviceKey)}
-                      </span>
-                      <span class="block mt-2 font-mono text-xs md:text-sm text-dim">
-                        {node.tags.join(" · ")}
-                      </span>
-                    </div>
-                  </>
-                ))
-              }
-            </div>
-          </div>
+              </details>
+            ))
+          }
         </div>
       </div>
     </div>
 
-    <!-- Plain label/value table, no outer card, for rhythm variety. -->
-    <div class="mt-10 md:mt-16 pt-10 border-t border-border">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-        <div>
-          <div class="flex items-center gap-3 mb-4">
-            <span
-              class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-border bg-tint text-blue shrink-0"
-            >
-              <Icon svg={detailIcons.constraints} class="w-5 h-5" />
-            </span>
-            <DetailLabel
-              i18nKey="selectedWork.constraints.label"
-              class="mb-0"
-            />
-          </div>
-          <h4
-            class="mb-4 text-2xl md:text-[28px] leading-heading tracking-subheading font-bold"
-          >
-            {t("selectedWork.constraints.heading")}
-          </h4>
-          <p class="text-muted text-base md:text-lg leading-body">
-            {t("selectedWork.constraints.description")}
-          </p>
-        </div>
-        <table class="w-full border-collapse text-left">
-          <tbody class="divide-y divide-border">
-            {
-              Array.from({ length: constraintCount }, (_, i) => (
-                <tr>
-                  <td class="py-3.5 pr-4 align-top font-mono text-xs md:text-sm text-blue whitespace-nowrap">
-                    {t(`selectedWork.constraints.rows.${i}.label`)}
-                  </td>
-                  <td class="py-3.5 text-sm md:text-base font-semibold">
-                    {t(`selectedWork.constraints.rows.${i}.value`)}
-                  </td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <ul class="mt-8 flex flex-wrap gap-2" aria-label="Stack">
+      {
+        stack.map((name) => (
+          <li class="rounded-full border border-border bg-tint px-2.5 py-1 text-xs font-medium text-muted">
+            {name}
+          </li>
+        ))
+      }
+    </ul>
 
-    <!-- Same visual weight as the beats above, not a small dim aside. -->
-    <div class="mt-10 md:mt-16 pt-10 border-t border-border">
-      <div class="flex items-center gap-3 mb-4">
-        <span
-          class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-border bg-tint text-blue shrink-0"
-        >
-          <Icon svg={detailIcons.tech} class="w-5 h-5" />
-        </span>
-        <DetailLabel i18nKey="selectedWork.otherProjectsLabel" class="mb-0" />
-      </div>
-      <p class="max-w-2xl text-muted text-base md:text-lg leading-body">
-        {t("selectedWork.otherProjects")}
+    <div class="mt-10 pt-6 border-t border-border">
+      <p class="text-sm font-semibold text-text">
+        {t("selectedWork.also.label")}
+      </p>
+      <p class="mt-1.5 max-w-3xl text-sm md:text-base leading-body text-muted">
+        {t("selectedWork.also.text")}
       </p>
     </div>
   </article>
 </section>
+
+<style>
+  /* The open area lights up its equipment in FIG. 1 and dims the rest.
+     The figure lives in another component, hence :global. */
+  .work-area summary::-webkit-details-marker {
+    display: none;
+  }
+
+  :global(.work-entry .schematic [data-part]) {
+    transition: opacity 300ms ease, filter 300ms ease;
+  }
+
+  :global(.work-entry:has(details[data-parts][open]) .schematic [data-part]) {
+    opacity: 0.3;
+  }
+
+  :global(.work-entry:has(details[data-parts~="uce"][open]) .schematic [data-part="uce"]),
+  :global(.work-entry:has(details[data-parts~="console"][open]) .schematic [data-part="console"]),
+  :global(.work-entry:has(details[data-parts~="validators"][open]) .schematic [data-part="validators"]),
+  :global(.work-entry:has(details[data-parts~="avl"][open]) .schematic [data-part="avl"]),
+  :global(.work-entry:has(details[data-parts~="bus"][open]) .schematic [data-part="bus"]) {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-accent) 55%, transparent));
+  }
+</style>

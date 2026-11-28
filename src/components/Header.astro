@@ -13,11 +13,14 @@ const navItems = ["expertise", "work", "education", "contact"].map((key) => ({
 }));
 ---
 
+<!-- Full-width bar at the top of the page; once scrolled (md+), it drops a
+     little, narrows to the content width (the cards' edges) and rounds off
+     into a floating bar, as on the previous version of the site. -->
 <header
-  class="site-header top-0 md:scrolled:top-5 fixed left-1/2 -translate-x-1/2 z-10 w-full h-16 rounded-lg flex items-center justify-between px-5 pr-4 border border-border bg-bg/[0.62] backdrop-blur-lg transition-all duration-300 ease-in-out md:scrolled:w-[min(calc(100%-36px),1240px)] md:scrolled:rounded-2xl"
+  class="site-header fixed top-0 left-1/2 -translate-x-1/2 z-10 w-full h-16 flex items-center justify-between px-5 sm:px-8 border border-transparent bg-bg/80 backdrop-blur-md transition-all duration-300 ease-in-out scrolled:border-b-border md:scrolled:top-4 md:scrolled:w-[min(calc(100%-2rem),calc(var(--max-width-content)-3rem))] md:scrolled:px-5 md:scrolled:rounded-2xl md:scrolled:border-border md:scrolled:shadow-lg md:scrolled:shadow-black/10"
 >
-  <a class="text-2xl font-extrabold tracking-heading" href="#top"
-    >AG<span class="text-blue">.</span></a
+  <a class="text-xl font-semibold tracking-heading" href="#top" aria-label="Aurélien Gabry"
+    >AG<span class="text-accent">.</span></a
   >
   <nav
     class="desktop-nav hidden md:flex gap-7 ml-20"
@@ -26,7 +29,7 @@ const navItems = ["expertise", "work", "education", "contact"].map((key) => ({
     {
       navItems.map((item) => (
         <a
-          class="text-base font-semibold text-muted transition duration-200 hover:text-text"
+          class="text-sm font-medium text-muted transition duration-200 hover:text-text"
           href={item.href}
         >
           {t(`nav.${item.key}`)}
@@ -36,7 +39,7 @@ const navItems = ["expertise", "work", "education", "contact"].map((key) => ({
   </nav>
   <div class="flex items-center gap-3 md:ml-auto">
     <div
-      class="inline-flex h-9 items-center divide-x divide-border overflow-hidden rounded-lg border border-border font-mono text-xs"
+      class="inline-flex h-9 items-center divide-x divide-border overflow-hidden rounded-full border border-border font-mono text-xs"
       role="group"
       aria-label={t("common.language")}
     >
@@ -62,7 +65,7 @@ const navItems = ["expertise", "work", "education", "contact"].map((key) => ({
       </a>
     </div>
     <button
-      class="theme-toggle mr-2 inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border text-muted transition duration-200 hover:text-text hover:border-border-strong"
+      class="theme-toggle mr-2 inline-flex items-center justify-center w-9 h-9 rounded-full border border-border text-muted transition duration-200 hover:text-text hover:border-border-strong"
       aria-label={t("common.toggleTheme")}
       aria-pressed="false"
       type="button"
@@ -89,15 +92,22 @@ const navItems = ["expertise", "work", "education", "contact"].map((key) => ({
 </header>
 
 <script>
-  const header = document.querySelector(".site-header")!;
+  const header = document.querySelector<HTMLElement>(".site-header")!;
+  const hero = document.querySelector("[data-hero]");
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      header.classList.toggle("scrolled", window.scrollY > 30);
-    },
-    { passive: true },
-  );
+  // The bar turns into the floating version only once the hero has left
+  // the screen, i.e. when its bottom edge passes under the bar. Pages
+  // without a hero fall back to "scrolled at all".
+  if (hero) {
+    new IntersectionObserver(
+      ([entry]) => header.classList.toggle("scrolled", !entry.isIntersecting),
+      { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` },
+    ).observe(hero);
+  } else {
+    const sync = () => header.classList.toggle("scrolled", window.scrollY > 30);
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
+  }
 
   const themeToggle = document.querySelector(".theme-toggle");
   const root = document.documentElement;
@@ -118,7 +128,7 @@ const navItems = ["expertise", "work", "education", "contact"].map((key) => ({
     } catch (e) {}
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", next === "light" ? "#f5f7fa" : "#070b12");
+      ?.setAttribute("content", next === "light" ? "#fafafa" : "#09090b");
     syncThemeToggle();
   });
 

@@ -3,13 +3,11 @@ import CtaButton from "./ui/CtaButton.astro";
 import PulsingDot from "./ui/PulsingDot.astro";
 import Icon from "./ui/Icon.astro";
 import chevronsDownIcon from "../icons/chevrons-down.svg?raw";
-import { EMAIL_HREF } from "../data/contact";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-// Reusable call-to-action blocks (avoids duplicating near-identical anchors).
 const actions = [
   {
     i18nKey: "hero.actionPrimary",
@@ -20,37 +18,52 @@ const actions = [
   {
     i18nKey: "common.getInTouch",
     icon: "↗",
-    href: EMAIL_HREF,
+    href: "#contact",
     style: "secondary",
   },
 ] as const;
+
+const stack = ["Python", "React", "Vue", "Linux / ARM", "Docker"];
+
 ---
 
+<!-- Centred composition: name, role, the project in two sentences and the
+     main tools, then the actions, with availability right under "Get in
+     touch". -->
 <section
-  class="relative w-full px-6 sm:px-10 md:px-16 lg:px-24 xl:px-32 min-h-screen pt-40 md:pt-48 grid md:grid-cols-[1.05fr_0.95fr] md:gap-20 items-center"
+  data-hero
+  class="relative w-full px-6 sm:px-10 min-h-screen pt-32 md:pt-36 pb-24 flex items-center justify-center text-center"
 >
-  <div>
-    <p
-      class="eyebrow flex items-center gap-2 text-xs font-mono tracking-eyebrow text-blue my-8"
-    >
-      <PulsingDot />
-      {t("hero.eyebrow")}
-    </p>
+  <div class="hero-glow absolute inset-0 -z-10 pointer-events-none" aria-hidden="true"></div>
+
+  <div class="flex max-w-4xl flex-col items-center">
     <h1
-      class="max-w-3xl mb-8 text-[clamp(58px,7vw,100px)] leading-[0.92] tracking-display font-extrabold"
+      class="mb-7 text-[clamp(52px,8vw,120px)] leading-[0.95] tracking-display"
     >
-      Aurélien <em>GABRY</em>
+      <span class="accent-serif">Aurélien</span>{" "}
+      <span class="font-semibold">GABRY</span>
     </h1>
-    <p class="max-w-2xl text-muted text-lg md:text-xl leading-body">
-      {t("hero.lead1Pre")}<strong>{t("hero.lead1Tech")}</strong>{
-        t("hero.lead1Post")
-      }
-      <br />
-      {t("hero.lead2Pre")}<strong>{t("hero.leadStrong")}</strong>{
-        t("hero.leadPost")
-      }
+    <p class="max-w-2xl text-soft text-xl md:text-2xl leading-snug text-balance">
+      {t("hero.lead1Pre")}<strong class="font-semibold text-text"
+        >{t("hero.lead1Tech")}</strong
+      >{t("hero.lead1Post")}
     </p>
-    <div class="flex flex-wrap gap-3 mt-8 mb-7">
+    <p class="mt-5 max-w-2xl text-muted text-base md:text-lg leading-body text-balance">
+      {t("hero.lead2Pre")}<strong class="font-semibold text-text sm:whitespace-nowrap"
+        >{t("hero.leadStrong")}</strong
+      >{t("hero.leadPost")}
+    </p>
+    <ul class="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm md:text-base font-medium text-dim">
+      {
+        stack.map((item, i) => (
+          <li class="flex items-center gap-3">
+            {i > 0 && <span class="text-border-strong" aria-hidden="true">·</span>}
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="flex flex-wrap justify-center gap-3 mt-10">
       {
         actions.map((action) => (
           <CtaButton
@@ -63,22 +76,18 @@ const actions = [
         ))
       }
     </div>
-    <div class="flex flex-wrap gap-2.5 text-blue font-mono text-xs md:text-sm">
-      <span>Python</span><i class="font-normal text-faint">·</i><span
-        >React</span
-      ><i class="font-normal text-faint">·</i><span>Vue</span><i
-        class="font-normal text-faint">·</i
-      ><span>Linux / ARM</span><i class="font-normal text-faint">·</i><span
-        >Docker</span
-      >
-    </div>
+    <p class="mt-6 inline-flex items-center gap-2.5 text-sm text-muted">
+      <PulsingDot />
+      {t("hero.status")}
+    </p>
   </div>
 
   <a
     href="#expertise"
     aria-label={t("hero.scrollHint")}
-    class="hidden md:inline-flex absolute bottom-4 left-1/2 -translate-x-1/2 w-16 h-16 items-center justify-center rounded-full border border-border text-muted transition duration-200 hover:text-text hover:border-border-strong motion-safe:animate-bounce"
+    class="hidden md:inline-flex absolute bottom-6 left-1/2 -translate-x-1/2 w-11 h-11 items-center justify-center rounded-full border border-border text-muted transition duration-200 hover:text-text hover:border-border-strong"
   >
-    <Icon svg={chevronsDownIcon} class="w-7 h-7" />
+    <Icon svg={chevronsDownIcon} class="w-5 h-5" />
   </a>
 </section>
+

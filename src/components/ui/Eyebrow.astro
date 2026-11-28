@@ -2,18 +2,23 @@
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 
 interface Props {
-  index: string;
   i18nKey: string;
+  /** Rendered as the section's h2 when the section has no big heading, so
+   * every section still has a heading for screen readers and outlines. */
+  tag?: "p" | "h2";
 }
 
-const { index, i18nKey } = Astro.props;
+const { i18nKey, tag: Tag = "p" } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<p
-  class="eyebrow font-mono text-lg font-semibold tracking-eyebrow text-blue mb-6"
+<!-- Section kicker: a tinted pill with a dot, so it stands out above the
+     heading instead of reading as a faint caption. -->
+<Tag
+  class="eyebrow mb-6 inline-flex items-center gap-2 rounded-full bg-accent/10 px-3.5 py-1.5 label-caps text-[0.8125rem] text-accent ring-1 ring-inset ring-accent/20"
 >
-  {index} / {t(`${i18nKey}.label`)}
-</p>
+  <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+  {t(`${i18nKey}.label`)}
+</Tag>

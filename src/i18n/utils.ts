@@ -7,7 +7,7 @@ export function getLangFromUrl(url: URL) {
 }
 
 // `string` rather than a strict literal union, since some keys are built
-// dynamically (e.g. `...protocols.${i}.name`). Falls back to French, then
+// dynamically (e.g. `...metrics.${i}.label`). Falls back to French, then
 // the raw key, so a typo never renders `undefined`.
 export function useTranslations(lang: keyof typeof ui) {
   return function t(key: string): string {
