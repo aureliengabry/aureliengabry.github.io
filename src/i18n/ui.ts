@@ -79,17 +79,12 @@ export const ui = {
     "selectedWork.entry.cards.1.stat": "Race condition",
     "selectedWork.entry.cards.1.statLabel": "behind a memory leak on validators left running",
     "selectedWork.entry.cards.1.text":
-      "**Memory leak** that eventually filled the RAM, profiled back to its cause, then fixed by synchronising concurrent access.\n**Hardware and software watchdog** set up on the validators for robustness: the application restarts automatically if it hangs.",
+      "**Diagnosis:** the RAM eventually filled up. Profiling traced it back to the cause, fixed by synchronising concurrent access.\n**Hardware and software watchdog** set up on the validators for robustness: the application restarts automatically if it hangs.",
     "selectedWork.entry.cards.2.kicker": "Integration",
-    "selectedWork.entry.cards.2.stat": "3 AVLs",
-    "selectedWork.entry.cards.2.statLabel": "three different models, compliant with the ITxPT standard",
+    "selectedWork.entry.cards.2.stat": "3 integrations",
+    "selectedWork.entry.cards.2.statLabel": "of different AVL systems, following the ITxPT standard",
     "selectedWork.entry.cards.2.text":
-      "**AVL side:** handling the interactions with the vehicle's AVL (automatic vehicle location system), which provides its position and journey data. Each model was tested on the real devices at the client's site.\n**Ticketing side:** the contactless card reading module integrated into the validators.",
-    "selectedWork.entry.cards.3.kicker": "Testing",
-    "selectedWork.entry.cards.3.stat": "1 container",
-    "selectedWork.entry.cards.3.statLabel": "per device or microservice, to test the whole chain in Docker",
-    "selectedWork.entry.cards.3.text":
-      "Set up **real integration tests** without hardware, by simulating the devices.\nUnit tests (**pytest**) and integration tests run in **Jenkins**, then final validation on test benches.",
+      "**Vehicle side:** handling the interactions with the AVL, which provides the position and journey data, then tests on the real devices at the client's site.\n**Ticketing side:** the contactless card reading module integrated into the validators.",
     "selectedWork.also.label": "Also at Arrive",
     "selectedWork.also.items.0.name": "STIB (Brussels)",
     "selectedWork.also.items.0.text": "Maintenance and getting the unit and integration tests running again in an isolated Docker environment.",
@@ -221,7 +216,7 @@ export const ui = {
     "hero.lead1Tech": "logiciel embarqué Linux",
     "hero.lead1Post":
       ", +5\u00a0ans en Python et React.",
-    "hero.lead2": "Je développe du logiciel pour des équipements embarqués, où la fiabilité, la robustesse et la performance sont essentielles pour répondre aux exigences des clients.",
+    "hero.lead2": "Je développe des logiciels pour des équipements embarqués, où la fiabilité, la robustesse et la performance sont essentielles pour répondre aux exigences des clients.",
     "hero.lead3": "J'aime appréhender le système dans son ensemble : du bas niveau, au plus près du matériel, jusqu'aux interfaces de supervision et de maintenance.",
     "hero.actionPrimary": "Voir mon parcours",
     "hero.fig.caption": "FIG. 1 — Architecture embarquée type",
@@ -273,17 +268,12 @@ export const ui = {
     "selectedWork.entry.cards.1.stat": "Race condition",
     "selectedWork.entry.cards.1.statLabel": "à l'origine d'une fuite mémoire sur les valideurs allumés en continu",
     "selectedWork.entry.cards.1.text":
-      "**Fuite mémoire** qui finissait par saturer la RAM, remontée par profilage jusqu'à sa cause, puis corrigée en synchronisant les accès concurrents.\n**Watchdog matériel et logiciel** mis en place sur les valideurs pour gagner en robustesse : l'application redémarre automatiquement en cas de blocage.",
+      "**Diagnostic :** la RAM finissait par saturer. Le profilage a permis de remonter jusqu'à la cause, corrigée en synchronisant les accès concurrents.\n**Watchdog matériel et logiciel** mis en place sur les valideurs pour gagner en robustesse : l'application redémarre automatiquement en cas de blocage.",
     "selectedWork.entry.cards.2.kicker": "Intégration",
-    "selectedWork.entry.cards.2.stat": "3 SAE",
-    "selectedWork.entry.cards.2.statLabel": "trois modèles différents, conformes à la norme ITxPT",
+    "selectedWork.entry.cards.2.stat": "3 intégrations",
+    "selectedWork.entry.cards.2.statLabel": "de systèmes d'aide à l'exploitation (SAE) différents, selon la norme ITxPT",
     "selectedWork.entry.cards.2.text":
-      "**Côté SAE :** gestion des interactions avec le système d'aide à l'exploitation (SAE), qui fournit la position du véhicule et les données de course. Chaque modèle a été testé sur les vrais équipements, chez le client.\n**Côté billettique :** intégration du module de lecture des cartes sans contact dans les valideurs.",
-    "selectedWork.entry.cards.3.kicker": "Tests",
-    "selectedWork.entry.cards.3.stat": "1 conteneur",
-    "selectedWork.entry.cards.3.statLabel": "par équipement ou micro-service, pour tester toute la chaîne sous Docker",
-    "selectedWork.entry.cards.3.text":
-      "Mise en place de **vrais tests d'intégration** sans matériel, en simulant les équipements.\nTests unitaires (**pytest**) et d'intégration exécutés dans **Jenkins**, puis validation finale sur banc.",
+      "**Côté véhicule :** gestion des interactions avec le SAE, qui fournit la position et les données de course, puis tests sur les vrais équipements, chez le client.\n**Côté billettique :** intégration du module de lecture des cartes sans contact dans les valideurs.",
     "selectedWork.also.label": "Également chez Arrive",
     "selectedWork.also.items.0.name": "STIB (Bruxelles)",
     "selectedWork.also.items.0.text": "Maintenance et remise en route des tests unitaires et d'intégration dans un environnement Docker isolé.",

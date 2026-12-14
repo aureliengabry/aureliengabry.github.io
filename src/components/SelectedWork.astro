@@ -7,16 +7,15 @@ import { getLangFromUrl, useTranslations } from "../i18n/utils";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-// Five years of work grouped into four areas, one accordion row each: a
+// Five years of work grouped into three areas, one accordion row each: a
 // title, the figure (or key word) that carries the impact, and two
 // sentences. Copy
 // lives under `selectedWork.entry.cards.<i>.*`.
 // Which equipment of FIG. 1 each area is about: named in its panel, and lit
-// up in the figure while the area is open. The testing card points to the
-// devices simulated in Docker.
-const PARTS = [["uce", "console", "validators"], ["validators"], ["avl", "bus", "validators"], ["uce", "console", "validators"]];
+// up in the figure while the area is open.
+const PARTS = [["uce", "console", "validators"], ["validators"], ["avl", "bus", "validators"]];
 
-const cards = [0, 1, 2, 3].map((i) => ({
+const cards = PARTS.map((_, i) => ({
   parts: PARTS[i],
   partsLabel: PARTS[i].map((part) => t(`selectedWork.parts.${part}`)).join(" · "),
   kicker: t(`selectedWork.entry.cards.${i}.kicker`),
@@ -99,7 +98,7 @@ const stack = [
       ))}
     </div>
 
-    <!-- The four areas as an accordion next to FIG. 1, all closed at first: one open at a time
+    <!-- The three areas as an accordion next to FIG. 1, all closed at first: one open at a time
          (native <details name>), and the open one lights up its equipment
          in the figure. Below lg the figure comes first. -->
     <div class="mt-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-x-12 gap-y-8">
