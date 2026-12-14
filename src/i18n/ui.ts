@@ -27,7 +27,7 @@ export const ui = {
     "hero.lead1Tech": "Embedded Linux software",
     "hero.lead1Post":
       " engineer, 5\u00a0years of Python on ARM.",
-    "hero.lead2": "I develop software for embedded devices, where reliability, robustness and performance are essential to meet the client's requirements.",
+    "hero.lead2": "I develop software for embedded devices, where reliability, robustness and performance are essential to meet clients' requirements.",
     "hero.lead3": "I like to grasp the system as a whole: from the low level, close to the hardware, up to supervision and maintenance interfaces.",
     "hero.actionPrimary": "See my work",
     "hero.fig.caption": "FIG. 1 — Typical onboard architecture",
@@ -61,7 +61,7 @@ export const ui = {
     "selectedWork.entry.role": "Embedded Linux Software Engineer",
     "selectedWork.entry.context": "Île-de-France Mobilités (IDFM) ticketing",
     "selectedWork.entry.summary":
-      "Since 2021, I've been building the onboard software for the new bus and tram ticketing system of **Île-de-France Mobilités** (Paris region), **for around fifty transport operators**: the validators, the onboard computer (UCE) and the driver console, along with the web tools used to run them. The project is in a pilot phase. Once in production, it will have to handle **more than a million ticket validations a day** across **more than 30,000 devices**. In a team of **about ten developers**, I work on both the embedded and the web side, within a microservices architecture. I also take part in the integration phases at the client's sites, and in costing the changes the client requests.",
+      "Since 2021, I've been building the onboard software for the new bus and tram ticketing system of **Île-de-France Mobilités** (Paris region), deployed across **around fifty transport operators**: the validators, the onboard computer (UCE) and the driver console, along with the web tools used to run them. The project is in a pilot phase. Once in production, it will have to handle **more than a million ticket validations a day** across **more than 30,000 devices**. In a team of **about ten developers**, I work on both the embedded and the web side, within a microservices architecture. I also take part in the integration phases at the client's sites, and in costing the changes the client requests.",
     "selectedWork.highlights": "From design to the pilot phase, *here are a few highlights:*",
     "selectedWork.parts.uce": "UCE",
     "selectedWork.parts.console": "Console",
@@ -92,7 +92,7 @@ export const ui = {
       "Set up **real integration tests** without hardware, by simulating the devices.\nUnit tests (**pytest**) and integration tests run in **Jenkins**, then final validation on test benches.",
     "selectedWork.also.label": "Also at Arrive",
     "selectedWork.also.items.0.name": "STIB (Brussels)",
-    "selectedWork.also.items.0.text": "Maintenance, and getting the unit and integration tests running again in an isolated Docker environment.",
+    "selectedWork.also.items.0.text": "Maintenance and getting the unit and integration tests running again in an isolated Docker environment.",
     "selectedWork.also.items.1.name": "CTS (Strasbourg)",
     "selectedWork.also.items.1.text": "A new AVL integration for the transport network.",
     "education.label": "EDUCATION",
@@ -130,12 +130,12 @@ export const ui = {
     "otherWork.label": "SIDE PROJECTS",
     "otherWork.heading": "What I build *on the side.*",
     "otherWork.description":
-      "In my spare time I take projects end to end, from the need to the release: an Android app still in development, and two websites for independent professionals, already live.",
+      "In my spare time I take projects end to end, from the need to delivery: an Android app still in development, and two websites for independent professionals, already live.",
     "otherWork.cards.2.kicker": "ANDROID APP",
     "otherWork.cards.2.previewAlt": "Screens of the Tracked app",
     "otherWork.cards.2.title": "Tracked",
     "otherWork.cards.2.description":
-      "An app that checks whether habits actually lead to goals. Each goal gets a measure and a trajectory; the app compares the habits kept with the results and says whether the plan is miscalibrated or too ambitious. An optional AI coach builds the whole plan and adjusts it at each review. Works offline, data stays on the phone.",
+      "An app that checks whether habits actually lead to goals: it compares the habits kept with the results and flags a plan that is miscalibrated or too ambitious. An optional AI coach builds and adjusts the plan. Works offline.",
     "otherWork.cards.2.tags.0": "Expo",
     "otherWork.cards.2.tags.1": "React Native",
     "otherWork.cards.2.tags.2": "TypeScript",
@@ -221,7 +221,7 @@ export const ui = {
     "hero.lead1Tech": "logiciel embarqué Linux",
     "hero.lead1Post":
       ", 5\u00a0ans d'expérience en Python sur ARM.",
-    "hero.lead2": "Je développe du logiciel pour des équipements embarqués, où la fiabilité, la robustesse et la performance sont essentielles pour répondre aux exigences du client.",
+    "hero.lead2": "Je développe du logiciel pour des équipements embarqués, où la fiabilité, la robustesse et la performance sont essentielles pour répondre aux exigences des clients.",
     "hero.lead3": "J'aime appréhender le système dans son ensemble : du bas niveau, au plus près du matériel, jusqu'aux interfaces de supervision et de maintenance.",
     "hero.actionPrimary": "Voir mon parcours",
     "hero.fig.caption": "FIG. 1 — Architecture embarquée type",
@@ -255,7 +255,7 @@ export const ui = {
     "selectedWork.entry.role": "Ingénieur logiciel embarqué Linux",
     "selectedWork.entry.context": "Billettique Île-de-France Mobilités (IDFM)",
     "selectedWork.entry.summary":
-      "Depuis 2021, je développe le logiciel embarqué de la nouvelle billettique des bus et tramways d'**Île-de-France Mobilités**, **pour une cinquantaine de transporteurs** : les valideurs, l'unité centrale embarquée (UCE) et le pupitre du conducteur, ainsi que les outils web qui servent à les piloter. Le projet est en phase pilote. Une fois en production, il devra traiter **plus d'un million de validations par jour** sur **plus de 30\u00a0000 appareils**. Au sein d'une équipe d'**une dizaine de développeurs**, j'interviens sur l'embarqué comme sur le web, dans une architecture en micro-services. Je participe aussi aux phases d'intégration chez le client, ainsi qu'au chiffrage des évolutions qu'il demande.",
+      "Depuis 2021, je développe le logiciel embarqué de la nouvelle billettique des bus et tramways d'**Île-de-France Mobilités**, déployée chez **une cinquantaine de transporteurs** : les valideurs, l'unité centrale embarquée (UCE) et le pupitre du conducteur, ainsi que les outils web qui servent à les piloter. Le projet est en phase pilote. Une fois en production, il devra traiter **plus d'un million de validations par jour** sur **plus de 30\u00a0000 appareils**. Au sein d'une équipe d'**une dizaine de développeurs**, j'interviens sur l'embarqué comme sur le web, dans une architecture en micro-services. Je participe aussi aux phases d'intégration chez le client, ainsi qu'au chiffrage des évolutions qu'il demande.",
     "selectedWork.highlights": "De la conception à la phase pilote, *voici quelques temps forts\u00a0:*",
     "selectedWork.parts.uce": "UCE",
     "selectedWork.parts.console": "Pupitre",
@@ -286,7 +286,7 @@ export const ui = {
       "Mise en place de **vrais tests d'intégration** sans matériel, en simulant les équipements.\nTests unitaires (**pytest**) et d'intégration exécutés dans **Jenkins**, puis validation finale sur banc.",
     "selectedWork.also.label": "Également chez Arrive",
     "selectedWork.also.items.0.name": "STIB (Bruxelles)",
-    "selectedWork.also.items.0.text": "Maintenance, et remise en route des tests unitaires et d'intégration dans un environnement Docker isolé.",
+    "selectedWork.also.items.0.text": "Maintenance et remise en route des tests unitaires et d'intégration dans un environnement Docker isolé.",
     "selectedWork.also.items.1.name": "CTS (Strasbourg)",
     "selectedWork.also.items.1.text": "Intégration d'un nouveau SAE pour le réseau de transport.",
     "education.label": "FORMATION",
@@ -311,7 +311,7 @@ export const ui = {
     "education.entries.1.date": "FÉV. — AOÛT 2021",
     "education.entries.1.kind": "STAGE DE MASTER",
     "education.entries.1.location": "LYON, FRANCE",
-    "education.entries.1.title": "Stagiaire Développeur Logiciel Embarqué",
+    "education.entries.1.title": "Stagiaire développeur logiciel embarqué",
     "education.entries.1.descriptionPre":
       "Conception d'un système de géolocalisation intérieur/extérieur sur Raspberry Pi configuré en passerelle IoT : firmware Python, communication MQTT pour la remontée des données, et des widgets JavaScript sur mesure pour un tableau de bord ThingsBoard en temps réel.",
     "education.entries.1.descriptionStrong": "",
@@ -324,12 +324,12 @@ export const ui = {
     "otherWork.label": "PROJETS PERSONNELS",
     "otherWork.heading": "Ce que je construis *à côté.*",
     "otherWork.description":
-      "Sur mon temps libre, je mène des projets de bout en bout, du besoin jusqu'à la mise en ligne : une application Android en cours de développement, et deux sites pour des indépendants, déjà en ligne.",
+      "Sur mon temps libre, je mène des projets de bout en bout, du besoin jusqu'à la livraison : une application Android en cours de développement, et deux sites pour des indépendants, déjà en ligne.",
     "otherWork.cards.2.kicker": "APPLICATION ANDROID",
     "otherWork.cards.2.previewAlt": "Écrans de l'application Tracked",
     "otherWork.cards.2.title": "Tracked",
     "otherWork.cards.2.description":
-      "Une app qui vérifie que les habitudes mènent vraiment aux objectifs. Chaque objectif a une mesure et une trajectoire ; l'app compare les habitudes tenues aux résultats et dit si le plan est mal calibré ou trop ambitieux. Un coach IA, optionnel, construit le plan complet et l'ajuste à chaque bilan. Fonctionne hors ligne, les données restent sur le téléphone.",
+      "Une app qui vérifie que les habitudes mènent vraiment aux objectifs : elle compare les habitudes tenues aux résultats et signale un plan mal calibré ou trop ambitieux. Un coach IA, optionnel, construit et ajuste le plan. Fonctionne hors ligne.",
     "otherWork.cards.2.tags.0": "Expo",
     "otherWork.cards.2.tags.1": "React Native",
     "otherWork.cards.2.tags.2": "TypeScript",
