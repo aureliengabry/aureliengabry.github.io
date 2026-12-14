@@ -12,16 +12,22 @@ const t = useTranslations(lang);
 // sentences. Copy
 // lives under `selectedWork.entry.cards.<i>.*`.
 // Which equipment of FIG. 1 each area is about: named in its panel, and lit
-// up in the figure while the area is open. The web tools run outside
-// the vehicle, so that card points to nothing.
-const PARTS = [["uce", "console", "validators"], ["validators"], ["avl", "bus"], []];
+// up in the figure while the area is open. The testing card points to the
+// devices simulated in Docker.
+const PARTS = [["uce", "console", "validators"], ["validators"], ["avl", "bus", "validators"], ["uce", "console", "validators"]];
 
 const cards = [0, 1, 2, 3].map((i) => ({
   parts: PARTS[i],
   partsLabel: PARTS[i].map((part) => t(`selectedWork.parts.${part}`)).join(" · "),
   kicker: t(`selectedWork.entry.cards.${i}.kicker`),
-  stat: t(`selectedWork.entry.cards.${i}.stat`),
-  statLabel: t(`selectedWork.entry.cards.${i}.statLabel`),
+  // A card shows one or two figures (Performance has two separate client
+  // requirements); stat2/statLabel2 are only defined where needed.
+  stats: ["", "2"]
+    .filter((n) => n === "" || t(`selectedWork.entry.cards.${i}.stat${n}`) !== `selectedWork.entry.cards.${i}.stat${n}`)
+    .map((n) => ({
+      value: t(`selectedWork.entry.cards.${i}.stat${n}`),
+      label: t(`selectedWork.entry.cards.${i}.statLabel${n}`),
+    })),
   text: t(`selectedWork.entry.cards.${i}.text`),
 }));
 
@@ -47,6 +53,7 @@ const stack = [
   "Jenkins",
   "Claude Code",
   "Bitbucket",
+  "GitHub",
   "Jira",
   "Confluence",
 ];
@@ -120,9 +127,20 @@ const stack = [
                   </span>
                 </summary>
                 <div class="pb-6">
-                  <p class="text-3xl md:text-4xl font-semibold tracking-title leading-none">{card.stat}</p>
-                  <p class="mt-2 text-sm text-dim">{card.statLabel}</p>
-                  <p class="mt-4 text-sm md:text-base leading-body text-muted">{card.text}</p>
+                  <div class="grid gap-5 sm:grid-cols-2">
+                    {card.stats.map((stat) => (
+                      <div class:list={[card.stats.length === 1 && "sm:col-span-2"]}>
+                        <p class="text-3xl md:text-4xl font-semibold tracking-title leading-none">{stat.value}</p>
+                        <p class="mt-2 text-sm text-dim">{stat.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <!-- One paragraph per topic ("\n" in the copy), **bold** lead-ins. -->
+                  {card.text.split("\n").map((para) => (
+                    <p class="mt-3 first-of-type:mt-4 text-sm md:text-base leading-body text-muted">
+                      <Rich text={para} />
+                    </p>
+                  ))}
                   {card.parts.length > 0 && (
                     <p class="mt-4 font-mono text-[11px] uppercase tracking-wide text-dim">
                       FIG. 1 · {card.partsLabel}
@@ -150,9 +168,17 @@ const stack = [
       <p class="text-sm font-semibold text-text">
         {t("selectedWork.also.label")}
       </p>
-      <p class="mt-1.5 text-sm md:text-base leading-body text-muted">
-        {t("selectedWork.also.text")}
-      </p>
+      <ul class="mt-1.5 flex flex-col gap-1 text-sm md:text-base leading-body text-muted">
+        {
+          [0, 1].map((i) => (
+            <li>
+              <span class="font-semibold text-soft">{t(`selectedWork.also.items.${i}.name`)}</span>
+              {lang === "fr" ? "\u00a0: " : ": "}
+              {t(`selectedWork.also.items.${i}.text`)}
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </article>
 </section>
