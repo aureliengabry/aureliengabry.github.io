@@ -2,7 +2,7 @@ export const NAME = "Aurélien Gabry";
 // Accent-free spelling: people (and search engines) often type the name
 // without the "é", so it's declared as an alternate name for SEO.
 export const NAME_ASCII = "Aurelien Gabry";
-export const ROLE = "Embedded Python Engineer";
+export const ROLE = "Embedded Linux Software Engineer";
 
 // The address never appears as-is in the generated HTML, so scrapers
 // harvesting `x@y.z` patterns don't pick it up. Both halves are stored

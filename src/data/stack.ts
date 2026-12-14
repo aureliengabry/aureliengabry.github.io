@@ -13,9 +13,9 @@ export interface Layer {
 export const LAYERS: Layer[] = [
   { id: "L5", tools: ["React", "Vue", "Nuxt", "Astro", "Tailwind"] },
   { id: "L4", tools: ["Falcon", "SQLAlchemy", "SQLite"] },
-  { id: "L3", tools: ["Python", "Docker", "FTP"] },
-  { id: "L2", tools: ["Linux / ARM", "Avahi / Zeroconf", "ITxPT", "MQTT", "SNMP"] },
-  { id: "L1", tools: ["EEPROM", "/dev/watchdog", "GNSS"] },
+  { id: "L3", tools: ["Python", "Docker"] },
+  { id: "L2", tools: ["ITxPT", "AVMS", "MQTT", "SNMP", "FTP", "Avahi / Zeroconf", "GNSS"] },
+  { id: "L1", tools: ["EEPROM", "Watchdog"] },
 ];
 
 // Testing and AI tooling aren't layers: they apply to all of them.

@@ -9,7 +9,7 @@ const t = useTranslations(lang);
 const entries = [
   {
     org: "Université de Sciences et Techniques, Besançon",
-    tagCount: 6,
+    tagCount: 7,
     logo: "/images/logos/university_logo.png",
   },
   {
@@ -81,5 +81,14 @@ const entries = [
         );
       })
     }
+  </div>
+
+  <div class="mt-10 md:ml-[180px] md:pl-12" data-reveal>
+    <p class="text-sm font-semibold text-text">
+      {t("education.languages.label")}
+    </p>
+    <p class="mt-1.5 max-w-3xl text-sm md:text-base leading-body text-muted">
+      {t("education.languages.text")}
+    </p>
   </div>
 </section>
