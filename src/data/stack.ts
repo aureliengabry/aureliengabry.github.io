@@ -27,7 +27,7 @@ export const QUALITY = {
 };
 
 export const AI = {
-  tools: ["Claude Code", "Skills", "Subagents"],
+  tools: ["Claude Code", { i18n: "expertise.tools.aiAgents" }] as Tool[],
 };
 
 export const TEAM = {
