@@ -5,16 +5,19 @@
 
 export type LayerId = "L5" | "L4" | "L3" | "L2" | "L1";
 
+// A tool is its name, or an i18n key when the name differs by language.
+export type Tool = string | { i18n: string };
+
 export interface Layer {
   id: LayerId;
-  tools: string[];
+  tools: Tool[];
 }
 
 export const LAYERS: Layer[] = [
   { id: "L5", tools: ["React", "Vue", "Nuxt", "Astro", "Tailwind"] },
   { id: "L4", tools: ["Falcon", "SQLAlchemy", "SQLite"] },
   { id: "L3", tools: ["Python", "Docker"] },
-  { id: "L2", tools: ["ITxPT", "AVMS", "MQTT", "SNMP", "FTP", "Avahi / Zeroconf", "GNSS"] },
+  { id: "L2", tools: [{ i18n: "expertise.tools.embeddedLinux" }, "ITxPT", "AVMS", "MQTT", "SNMP", "FTP", "Avahi / Zeroconf", "GNSS"] },
   { id: "L1", tools: ["EEPROM", "Watchdog"] },
 ];
 
@@ -25,4 +28,8 @@ export const QUALITY = {
 
 export const AI = {
   tools: ["Claude Code", "Skills", "Subagents"],
+};
+
+export const TEAM = {
+  tools: ["Git", "GitHub", "Bitbucket", "Jira", "Confluence"],
 };

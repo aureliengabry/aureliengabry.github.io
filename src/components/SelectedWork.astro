@@ -26,7 +26,7 @@ const cards = [0, 1, 2, 3].map((i) => ({
 }));
 
 // Tools used on the project, from the interfaces down to the hardware,
-// then testing and AI tooling (same order as the Expertise section).
+// then testing, AI and team tooling (same order as the Expertise section).
 const stack = [
   "React",
   "Falcon",
@@ -46,6 +46,9 @@ const stack = [
   "pytest",
   "Jenkins",
   "Claude Code",
+  "Bitbucket",
+  "Jira",
+  "Confluence",
 ];
 ---
 
@@ -79,8 +82,8 @@ const stack = [
       <p class="label-caps text-dim sm:ml-auto">{t("selectedWork.entry.dates")}</p>
     </header>
 
-    <p class="mt-6 max-w-3xl text-base md:text-lg leading-body text-soft">
-      {t("selectedWork.entry.summary")}
+    <p class="mt-6 text-base md:text-lg leading-body text-soft">
+      <Rich text={t("selectedWork.entry.summary")} />
     </p>
 
     <!-- The four areas as an accordion next to FIG. 1: one open at a time
@@ -147,7 +150,7 @@ const stack = [
       <p class="text-sm font-semibold text-text">
         {t("selectedWork.also.label")}
       </p>
-      <p class="mt-1.5 max-w-3xl text-sm md:text-base leading-body text-muted">
+      <p class="mt-1.5 text-sm md:text-base leading-body text-muted">
         {t("selectedWork.also.text")}
       </p>
     </div>

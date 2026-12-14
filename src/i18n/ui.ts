@@ -27,7 +27,8 @@ export const ui = {
     "hero.lead1Tech": "Embedded Linux software",
     "hero.lead1Post":
       " engineer, 5\u00a0years of Python on ARM.",
-    "hero.lead2": "I develop software for embedded devices, where reliability, robustness and performance are essential to meet the client's requirements. I like to grasp the system as a whole: from the low level, close to the hardware, up to the operators' supervision and maintenance screens.",
+    "hero.lead2": "I develop software for embedded devices, where reliability, robustness and performance are essential to meet the client's requirements.",
+    "hero.lead3": "I like to grasp the system as a whole: from the low level, close to the hardware, up to the operators' supervision and maintenance screens.",
     "hero.actionPrimary": "See my work",
     "hero.fig.caption": "FIG. 1 — Typical onboard architecture",
     "hero.fig.own": "software I build",
@@ -40,7 +41,7 @@ export const ui = {
     "expertise.label": "EXPERTISE",
     "expertise.heading": "From embedded software to *web interfaces.*",
     "expertise.description":
-      "On a single project, I can work at different levels of the stack: from interacting with the device's hardware to the Python services running onboard, through the API and database design, up to the operators' web interfaces. When a bug shows up, I can follow it end to end.",
+      "On a single project, I work at every level of the stack: from interacting with the device's hardware to the Python services running onboard, through the API and database design, up to the operators' web interfaces. When a bug shows up, I can follow it end to end.",
     "expertise.layers.0": "Web interfaces",
     "expertise.layers.1": "APIs & data",
     "expertise.layers.2": "Onboard services",
@@ -49,6 +50,8 @@ export const ui = {
     "expertise.quality.label": "Quality, at every layer",
     "expertise.quality.simulated": "Docker (simulation)",
     "expertise.ai.label": "AI-assisted development",
+    "expertise.team.label": "Teamwork",
+    "expertise.tools.embeddedLinux": "Embedded Linux",
     "selectedWork.label": "EXPERIENCE",
     "selectedWork.heading": "Five years at *Arrive.*",
     "selectedWork.description": "",
@@ -57,7 +60,7 @@ export const ui = {
     "selectedWork.entry.role": "Embedded Linux Software Engineer",
     "selectedWork.entry.context": "Île-de-France Mobilités (IDFM) ticketing",
     "selectedWork.entry.summary":
-      "Since 2021, I've been building the onboard software for the new bus and tram ticketing system of Île-de-France Mobilités (Paris region): the validators, the onboard computer (UCE) and the driver console, along with the web tools used to run them. The project is in a pilot phase. Once in production, it will have to handle more than a million ticket validations a day across more than 30,000 devices. In a team of about ten developers, on a microservices architecture, I work on both the embedded and the web side, alongside the equipment manufacturers and the transport operators, up to costing the client's change requests.",
+      "Since 2021, I've been building the onboard software for the new bus and tram ticketing system of **Île-de-France Mobilités** (Paris region), **for around fifty transport operators**: the validators, the onboard computer (UCE) and the driver console, along with the web tools used to run them. The project is in a pilot phase. Once in production, it will have to handle **more than a million ticket validations a day** across **more than 30,000 devices**. In a team of **about ten developers**, on a microservices architecture, I work on both the embedded and the web side, alongside the equipment manufacturers and the transport operators, up to costing the client's change requests.",
     "selectedWork.highlights": "From design to the pilot phase, *here are a few highlights.*",
     "selectedWork.parts.uce": "UCE",
     "selectedWork.parts.console": "Console",
@@ -66,7 +69,7 @@ export const ui = {
     "selectedWork.parts.bus": "ITxPT bus",
     "selectedWork.entry.cards.0.kicker": "Performance",
     "selectedWork.entry.cards.0.stat": "−20 s",
-    "selectedWork.entry.cards.0.statLabel": "device boot time, to meet the client's requirement",
+    "selectedWork.entry.cards.0.statLabel": "device boot time, to get under the threshold the client required",
     "selectedWork.entry.cards.0.text":
       "Falcon instead of Flask/Werkzeug, lighter imports, JSON config instead of YAML. On install, 3–4 min faster and a 140 MB smaller archive, with Docker images built on slim bases and installed in parallel.",
     "selectedWork.entry.cards.1.kicker": "Reliability",
@@ -75,10 +78,10 @@ export const ui = {
     "selectedWork.entry.cards.1.text":
       "Leak filling the RAM of validators left on for long periods, traced with tracemalloc, objgraph and /⁠proc/⁠<pid>/⁠smaps, fixed with the missing lock. Hardware and software watchdog to restart the app if it hangs, physical EEPROM access.",
     "selectedWork.entry.cards.2.kicker": "Integration",
-    "selectedWork.entry.cards.2.stat": "ITxPT",
-    "selectedWork.entry.cards.2.statLabel": "the onboard interoperability standard",
+    "selectedWork.entry.cards.2.stat": "3 AVLs",
+    "selectedWork.entry.cards.2.statLabel": "integrated following the ITxPT standard",
     "selectedWork.entry.cards.2.text":
-      "Each operator's AVL integrated following the standard (GNSS, AVMS, MQTT, SNMP), devices announced over Avahi, and on-site integration tests. I also integrated the contactless card reading module (Calypso, NFC, SAM), built by another team, into the validator application.",
+      "Three types of AVL integrated following the standard (GNSS, AVMS, MQTT, SNMP), devices announced over Avahi, and on-site integration tests. Contactless card reading module (Calypso, NFC, SAM), built by another team, integrated into the validator application.",
     "selectedWork.entry.cards.3.kicker": "Web, data & testing",
     "selectedWork.entry.cards.3.stat": "No hardware",
     "selectedWork.entry.cards.3.statLabel": "devices simulated in Docker to test the whole chain",
@@ -86,7 +89,7 @@ export const ui = {
       "Operator interfaces in React and the Python APIs behind them, with ORM queries tuned for large tables. pytest and integration tests in Jenkins, then validation on test benches.",
     "selectedWork.also.label": "Also at Arrive",
     "selectedWork.also.text":
-      "STIB (Brussels): maintenance, and getting the unit and integration tests running again in an isolated Docker environment. A new AVL integration on another project.",
+      "STIB (Brussels): maintenance, and getting the unit and integration tests running again in an isolated Docker environment. A new AVL integration for the Strasbourg transport network.",
     "education.label": "EDUCATION",
     "education.heading": "",
     "education.description": "",
@@ -215,8 +218,9 @@ export const ui = {
     "hero.lead1Tech": "logiciel embarqué Linux",
     "hero.lead1Post":
       ", 5\u00a0ans d'expérience en Python sur ARM.",
-    "hero.lead2": "Je développe du logiciel pour des équipements embarqués, où la fiabilité, la robustesse et la performance sont essentielles pour répondre aux exigences du client. J'aime appréhender le système dans son ensemble : du bas niveau, au plus près du matériel, jusqu'aux écrans de supervision et de maintenance des opérateurs.",
-    "hero.actionPrimary": "Voir mes projets",
+    "hero.lead2": "Je développe du logiciel pour des équipements embarqués, où la fiabilité, la robustesse et la performance sont essentielles pour répondre aux exigences du client.",
+    "hero.lead3": "J'aime appréhender le système dans son ensemble : du bas niveau, au plus près du matériel, jusqu'aux écrans de supervision et de maintenance des opérateurs.",
+    "hero.actionPrimary": "Voir mon parcours",
     "hero.fig.caption": "FIG. 1 — Architecture embarquée type",
     "hero.fig.own": "logiciel que je développe",
     "hero.fig.integrated": "intégré",
@@ -228,7 +232,7 @@ export const ui = {
     "expertise.label": "EXPERTISE",
     "expertise.heading": "Du logiciel embarqué jusqu'aux *interfaces web.*",
     "expertise.description":
-      "Sur un même projet, je suis capable d'intervenir à différents étages de la stack : des interactions avec le matériel de l'équipement aux services Python qui tournent à bord, en passant par la description des API et de la base de données, jusqu'aux interfaces web des opérateurs. Quand un bug survient, je peux alors le suivre de bout en bout.",
+      "Sur un même projet, j'interviens à tous les étages de la stack : des interactions avec le matériel de l'équipement aux services Python qui tournent à bord, en passant par la conception des API et de la base de données, jusqu'aux interfaces web des opérateurs. Quand un bug survient, je peux alors le suivre de bout en bout.",
     "expertise.layers.0": "Interfaces web",
     "expertise.layers.1": "API & données",
     "expertise.layers.2": "Services embarqués",
@@ -237,6 +241,8 @@ export const ui = {
     "expertise.quality.label": "Qualité, à chaque couche",
     "expertise.quality.simulated": "Docker (simulation)",
     "expertise.ai.label": "Développement assisté par IA",
+    "expertise.team.label": "Travail en équipe",
+    "expertise.tools.embeddedLinux": "Linux embarqué",
     "selectedWork.label": "EXPÉRIENCE",
     "selectedWork.heading": "Cinq ans chez *Arrive.*",
     "selectedWork.description": "",
@@ -245,7 +251,7 @@ export const ui = {
     "selectedWork.entry.role": "Ingénieur logiciel embarqué Linux",
     "selectedWork.entry.context": "Billettique Île-de-France Mobilités (IDFM)",
     "selectedWork.entry.summary":
-      "Depuis 2021, je développe le logiciel embarqué de la nouvelle billettique des bus et tramways d'Île-de-France Mobilités : les valideurs, l'unité centrale embarquée (UCE) et le pupitre du conducteur, ainsi que les outils web qui servent à les piloter. Le projet est en phase pilote. Une fois en production, il devra traiter plus d'un million de validations par jour sur plus de 30 000 appareils. Au sein d'une équipe d'une dizaine de développeurs, sur une architecture en micro-services, j'interviens sur l'embarqué comme sur le web, en lien avec les industriels et les transporteurs, jusqu'au chiffrage des évolutions demandées par le client.",
+      "Depuis 2021, je développe le logiciel embarqué de la nouvelle billettique des bus et tramways d'**Île-de-France Mobilités**, **pour une cinquantaine de transporteurs** : les valideurs, l'unité centrale embarquée (UCE) et le pupitre du conducteur, ainsi que les outils web qui servent à les piloter. Le projet est en phase pilote. Une fois en production, il devra traiter **plus d'un million de validations par jour** sur **plus de 30\u00a0000 appareils**. Au sein d'une équipe d'**une dizaine de développeurs**, sur une architecture en micro-services, j'interviens sur l'embarqué comme sur le web, en lien avec les industriels et les transporteurs, jusqu'au chiffrage des évolutions demandées par le client.",
     "selectedWork.highlights": "De la conception à la phase pilote, *voici quelques temps forts.*",
     "selectedWork.parts.uce": "UCE",
     "selectedWork.parts.console": "Pupitre",
@@ -254,7 +260,7 @@ export const ui = {
     "selectedWork.parts.bus": "Bus ITxPT",
     "selectedWork.entry.cards.0.kicker": "Performance",
     "selectedWork.entry.cards.0.stat": "−20 s",
-    "selectedWork.entry.cards.0.statLabel": "au démarrage des équipements, pour tenir l'exigence client",
+    "selectedWork.entry.cards.0.statLabel": "au démarrage des équipements, pour passer sous le seuil exigé par le client",
     "selectedWork.entry.cards.0.text":
       "Falcon à la place de Flask/Werkzeug, imports allégés, configuration JSON au lieu de YAML. À l'installation, 3 à 4 min et 140 Mo de gagnés, avec des images Docker construites sur des bases slim et installées en parallèle.",
     "selectedWork.entry.cards.1.kicker": "Fiabilité",
@@ -263,10 +269,10 @@ export const ui = {
     "selectedWork.entry.cards.1.text":
       "Fuite qui saturait la RAM des valideurs restés allumés longtemps, tracée avec tracemalloc, objgraph et /⁠proc/⁠<pid>/⁠smaps, corrigée par le verrou manquant. Watchdog matériel et logiciel qui relance l'application en cas de blocage, accès à l'EEPROM physique.",
     "selectedWork.entry.cards.2.kicker": "Intégration",
-    "selectedWork.entry.cards.2.stat": "ITxPT",
-    "selectedWork.entry.cards.2.statLabel": "la norme d'interopérabilité embarquée",
+    "selectedWork.entry.cards.2.stat": "3 SAE",
+    "selectedWork.entry.cards.2.statLabel": "intégrés selon la norme ITxPT",
     "selectedWork.entry.cards.2.text":
-      "SAE de chaque opérateur intégré selon la norme (GNSS, AVMS, MQTT, SNMP), annonce des équipements via Avahi, et tests d'intégration chez le client. J'ai aussi intégré à l'application des valideurs le module de lecture sans contact (Calypso, NFC, SAM), développé par une autre équipe.",
+      "Trois types de SAE intégrés selon la norme (GNSS, AVMS, MQTT, SNMP), annonce des équipements via Avahi, et tests d'intégration chez le client. Intégration dans l'application des valideurs du module de lecture sans contact (Calypso, NFC, SAM), développé par une autre équipe.",
     "selectedWork.entry.cards.3.kicker": "Web, données et tests",
     "selectedWork.entry.cards.3.stat": "Sans matériel",
     "selectedWork.entry.cards.3.statLabel": "équipements simulés dans Docker pour tester toute la chaîne",
@@ -274,7 +280,7 @@ export const ui = {
       "Interfaces React des opérateurs et API Python qui les alimentent, avec des requêtes ORM optimisées sur de gros volumes. Tests pytest et d'intégration dans Jenkins, puis validation sur banc.",
     "selectedWork.also.label": "Également chez Arrive",
     "selectedWork.also.text":
-      "STIB (Bruxelles) : maintenance, et remise en route des tests unitaires et d'intégration dans un environnement Docker isolé. Intégration d'un nouveau SAE sur un autre projet.",
+      "STIB (Bruxelles) : maintenance, et remise en route des tests unitaires et d'intégration dans un environnement Docker isolé. Intégration d'un nouveau SAE pour le réseau de transport de Strasbourg.",
     "education.label": "FORMATION",
     "education.heading": "",
     "education.description": "",

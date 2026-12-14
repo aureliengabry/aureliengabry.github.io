@@ -49,7 +49,9 @@ const stack = ["Python", "Linux / ARM", "Docker", "MQTT", "React"];
       >{t("hero.lead1Post")}
     </p>
     <p class="mt-5 max-w-2xl text-muted text-base md:text-lg leading-body text-balance">
-      {t("hero.lead2")}
+      <!-- One sentence per line block: the second always starts on a new line. -->
+      <span class="block">{t("hero.lead2")}</span>
+      <span class="block">{t("hero.lead3")}</span>
     </p>
     <ul class="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm md:text-base font-medium text-dim">
       {

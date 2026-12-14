@@ -14,16 +14,18 @@ const lang = getLangFromUrl(Astro.url);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<!-- Light by default; the inline script below switches to dark only when
+     the visitor picked it with the toggle. -->
+<html lang={lang} data-theme="light">
   <head>
     <SEO {...Astro.props} />
     <script is:inline>
       try {
         var storedTheme = localStorage.getItem("theme");
-        if (storedTheme === "light") {
-          document.documentElement.setAttribute("data-theme", "light");
+        if (storedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", "#fafafa");
+          if (meta) meta.setAttribute("content", "#09090b");
         }
       } catch (e) {}
     </script>
