@@ -1,0 +1,29 @@
+---
+// Site mark: a chip package with the "AG" monogram, a nod to embedded work.
+// Pins and outline take the accent, the monogram the text colour, so it
+// follows the theme. public/favicon.svg is the same chip, filled, with two
+// pins per side so it stays readable at 16 px.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg viewBox="0 0 30 30" class={className} aria-hidden="true">
+  <path
+    d="M9.76 0.8V3.6M9.76 26.4V29.2M0.8 9.76H3.6M26.4 9.76H29.2M15 0.8V3.6M15 26.4V29.2M0.8 15H3.6M26.4 15H29.2M20.24 0.8V3.6M20.24 26.4V29.2M0.8 20.24H3.6M26.4 20.24H29.2"
+    class="stroke-accent"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    fill="none"></path>
+  <rect
+    x="3.6"
+    y="3.6"
+    width="22.8"
+    height="22.8"
+    rx="4.56"
+    class="stroke-accent"
+    stroke-width="1.6"
+    fill="none"></rect>
+  <path d="M10.02 16.93L9.39 18.81L7.91 18.81L10.6 11.18L12.3 11.18L14.99 18.81L13.51 18.81L12.88 16.93L10.02 16.93ZM10.39 15.82L12.51 15.82L11.48 12.75L11.42 12.75L10.39 15.82ZM18.52 18.91L18.52 18.91Q17.47 18.91 16.68 18.44Q15.88 17.96 15.44 17.09Q14.99 16.21 14.99 15.01L14.99 15.01Q14.99 13.78 15.45 12.9Q15.91 12.02 16.7 11.55Q17.48 11.08 18.48 11.08L18.48 11.08Q19.12 11.08 19.66 11.26Q20.21 11.45 20.63 11.79Q21.06 12.13 21.33 12.6Q21.61 13.06 21.7 13.62L21.7 13.62L20.29 13.62Q20.2 13.32 20.04 13.08Q19.88 12.84 19.65 12.66Q19.42 12.49 19.13 12.41Q18.85 12.32 18.5 12.32L18.5 12.32Q17.89 12.32 17.41 12.63Q16.93 12.94 16.65 13.54Q16.38 14.13 16.38 14.99L16.38 14.99Q16.38 15.86 16.65 16.46Q16.92 17.06 17.41 17.37Q17.89 17.68 18.53 17.68L18.53 17.68Q19.11 17.68 19.54 17.45Q19.96 17.23 20.19 16.82L20.19 16.82Q20.41 16.43 20.42 15.9L20.42 15.9L18.67 15.9L18.67 14.82L21.77 14.82L21.77 15.73Q21.77 16.72 21.35 17.43Q20.94 18.14 20.2 18.53Q19.47 18.91 18.52 18.91Z" class="fill-text"></path>
+</svg>

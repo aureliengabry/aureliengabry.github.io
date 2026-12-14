@@ -29,7 +29,7 @@ src/
     utils.ts         getLangFromUrl / useTranslations helpers
   layouts/           Layout.astro — shared <head>, theme script, scroll-reveal
   pages/             index.astro (fr), en/index.astro
-  data/contact.ts    email, social links
+  data/contact.ts    email, social links, booking slots and form key
 ```
 
 To change any text on the site, edit `src/i18n/ui.ts` — every string lives there for both `en` and `fr`, keyed by section (e.g. `hero.leadPre`, `about.facts.0.value`). Keep the `en` and `fr` key sets identical; nothing enforces that automatically.

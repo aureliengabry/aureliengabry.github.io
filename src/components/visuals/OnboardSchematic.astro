@@ -1,0 +1,427 @@
+---
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// Simplified onboard network, drawn as an isometric scene: equipment boxes
+// standing on the vehicle floor, cabled to the Ethernet bus. Blue boxes are
+// the software I build, the dashed one is third-party equipment I integrate.
+// Equipment carries data-part (avl, uce, console, validators, bus) so the
+// cards in SelectedWork.astro can light it up on hover.
+//
+// Everything is laid out in world units (x along the bus, y towards the
+// viewer, z up) and projected with P(). Visible faces are the top, the
+// front (+y) and the right side (+x).
+const AZIMUTH = (22 * Math.PI) / 180;
+const TILT = (52 * Math.PI) / 180;
+const ca = Math.cos(AZIMUTH);
+const sa = Math.sin(AZIMUTH);
+const ct = Math.cos(TILT);
+const st = Math.sin(TILT);
+
+type Pt = [number, number, number?];
+const P = ([x, y, z = 0]: Pt): [number, number] => [
+  x * ca - y * sa,
+  (x * sa + y * ca) * ct - z * st,
+];
+const fmt = (p: Pt) => P(p).map((v) => v.toFixed(1)).join(",");
+const poly = (...ps: Pt[]) => ps.map(fmt).join(" ");
+const path = (...ps: Pt[]) => "M" + ps.map(fmt).join(" L");
+// Maps text onto a face, so labels read as printed on the equipment.
+const onFront = (p: Pt) => {
+  const [x, y] = P(p);
+  return `matrix(${ca.toFixed(4)} ${(sa * ct).toFixed(4)} 0 ${st.toFixed(4)} ${x.toFixed(1)} ${y.toFixed(1)})`;
+};
+const onFloor = (p: Pt) => {
+  const [x, y] = P(p);
+  return `matrix(${ca.toFixed(4)} ${(sa * ct).toFixed(4)} ${(-sa).toFixed(4)} ${(ca * ct).toFixed(4)} ${x.toFixed(1)} ${y.toFixed(1)})`;
+};
+
+const box = (x0: number, y0: number, w: number, d: number, h: number) => ({
+  top: poly([x0, y0, h], [x0 + w, y0, h], [x0 + w, y0 + d, h], [x0, y0 + d, h]),
+  front: poly([x0, y0 + d, h], [x0 + w, y0 + d, h], [x0 + w, y0 + d, 0], [x0, y0 + d, 0]),
+  side: poly([x0 + w, y0, h], [x0 + w, y0 + d, h], [x0 + w, y0 + d, 0], [x0 + w, y0, 0]),
+  shadow: poly([x0 + 4, y0 + 6], [x0 + w + 10, y0 + 6], [x0 + w + 10, y0 + d + 10], [x0 + 4, y0 + d + 10]),
+});
+const ellipse = (cx: number, cy: number, z: number, r: number) =>
+  poly(
+    ...Array.from({ length: 28 }, (_, i): Pt => {
+      const a = (i / 28) * Math.PI * 2;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a), z];
+    }),
+  );
+
+// Layout. The bus runs along y = 0; the AVL, onboard computer and driver
+// console stand behind it, the validators in front.
+const BUS = { from: 0, to: 480 };
+const FLOOR = { x0: -26, x1: 506, y0: -166, y1: 146, depth: 9 };
+
+const TOP = { w: 120, d: 56, h: 42, front: -84 };
+const top = [
+  { cx: 70, label: t("hero.fig.avl"), sub: "GNSS · AVMS", own: false, kind: "avl" },
+  { cx: 240, label: "UCE", sub: "Python · Linux/ARM", own: true, kind: "uce" },
+  { cx: 410, label: t("hero.fig.console"), sub: "Python", own: true, kind: "console" },
+].map((b) => {
+  const x0 = b.cx - TOP.w / 2;
+  const y0 = TOP.front - TOP.d;
+  return {
+    ...b,
+    x0,
+    y0,
+    faces: box(x0, y0, TOP.w, TOP.d, TOP.h),
+    labelAt: onFront([b.cx, TOP.front, TOP.h / 2]),
+  };
+});
+
+const VAL = { w: 70, d: 40, h: 44, back: 80 };
+const validators = [70, 183, 297, 410].map((cx, i) => {
+  const x0 = cx - VAL.w / 2;
+  return {
+    cx,
+    x0,
+    index: String(i + 1).padStart(2, "0"),
+    faces: box(x0, VAL.back, VAL.w, VAL.d, VAL.h),
+    labelAt: onFront([cx, VAL.back + VAL.d, VAL.h / 2]),
+    target: ellipse(cx, VAL.back + VAL.d / 2, VAL.h, 11),
+    targetInner: ellipse(cx, VAL.back + VAL.d / 2, VAL.h, 5),
+  };
+});
+
+const [avl, uce, consoleBox] = top;
+
+// Drop cables lying on the floor, from each box to the bus.
+const drops = [
+  ...top.map((b) => path([b.cx, TOP.front], [b.cx, 0])),
+  ...validators.map((v) => path([v.cx, 0], [v.cx, VAL.back])),
+];
+const junctions = [...new Set([...top, ...validators].map((n) => n.cx))].map((cx) => P([cx, 0]));
+
+// Packets flowing to the onboard computer, staggered so the figure never
+// pulses in sync.
+const packets = [
+  { d: path([validators[0].cx, VAL.back], [validators[0].cx, 0], [uce.cx, 0], [uce.cx, TOP.front]), delay: "0s" },
+  { d: path([avl.cx, TOP.front], [avl.cx, 0], [uce.cx, 0], [uce.cx, TOP.front]), delay: "1.1s" },
+  { d: path([validators[3].cx, VAL.back], [validators[3].cx, 0], [uce.cx, 0], [uce.cx, TOP.front]), delay: "2.1s" },
+];
+
+// Equipment details.
+const antenna = {
+  mast: path([avl.cx + 30, avl.y0 + 22, TOP.h], [avl.cx + 30, avl.y0 + 22, TOP.h + 30]),
+  base: ellipse(avl.cx + 30, avl.y0 + 22, TOP.h, 6),
+  head: P([avl.cx + 30, avl.y0 + 22, TOP.h + 32]),
+};
+const vents = [0, 1, 2, 3].map((i) =>
+  path([uce.x0 + 62, uce.y0 + 14 + i * 11, TOP.h], [uce.x0 + 106, uce.y0 + 14 + i * 11, TOP.h]),
+);
+const leds = [0, 1, 2].map((i) => P([uce.x0 + 12 + i * 8, TOP.front, TOP.h - 8]));
+const screen = {
+  glass: poly(
+    [consoleBox.x0 + 14, consoleBox.y0 + 44, TOP.h],
+    [consoleBox.x0 + TOP.w - 14, consoleBox.y0 + 44, TOP.h],
+    [consoleBox.x0 + TOP.w - 14, consoleBox.y0 + 18, TOP.h + 34],
+    [consoleBox.x0 + 14, consoleBox.y0 + 18, TOP.h + 34],
+  ),
+};
+
+const floor = box(FLOOR.x0, FLOOR.y0, FLOOR.x1 - FLOOR.x0, FLOOR.y1 - FLOOR.y0, 0);
+const floorSides = {
+  front: poly(
+    [FLOOR.x0, FLOOR.y1, 0],
+    [FLOOR.x1, FLOOR.y1, 0],
+    [FLOOR.x1, FLOOR.y1, -FLOOR.depth],
+    [FLOOR.x0, FLOOR.y1, -FLOOR.depth],
+  ),
+  side: poly(
+    [FLOOR.x1, FLOOR.y0, 0],
+    [FLOOR.x1, FLOOR.y1, 0],
+    [FLOOR.x1, FLOOR.y1, -FLOOR.depth],
+    [FLOOR.x1, FLOOR.y0, -FLOOR.depth],
+  ),
+};
+const gridLines = [
+  ...Array.from({ length: 13 }, (_, i) => FLOOR.x0 + 20 + i * 40)
+    .filter((x) => x < FLOOR.x1)
+    .map((x) => path([x, FLOOR.y0], [x, FLOOR.y1])),
+  ...Array.from({ length: 8 }, (_, i) => FLOOR.y0 + 20 + i * 40)
+    .filter((y) => y < FLOOR.y1)
+    .map((y) => path([FLOOR.x0, y], [FLOOR.x1, y])),
+];
+
+// viewBox fitted to the projected scene.
+const extent = [
+  P([FLOOR.x0, FLOOR.y0]),
+  P([FLOOR.x1, FLOOR.y0]),
+  P([FLOOR.x0, FLOOR.y1, -FLOOR.depth]),
+  P([FLOOR.x1, FLOOR.y1, -FLOOR.depth]),
+  antenna.head,
+  P([consoleBox.x0, consoleBox.y0 + 18, TOP.h + 34]),
+];
+const PAD = 6;
+const minX = Math.min(...extent.map((p) => p[0])) - PAD;
+const minY = Math.min(...extent.map((p) => p[1])) - PAD;
+const vbW = Math.max(...extent.map((p) => p[0])) + PAD - minX;
+const vbH = Math.max(...extent.map((p) => p[1])) + PAD - minY;
+const viewBox = [minX, minY, vbW, vbH].map((v) => v.toFixed(1)).join(" ");
+---
+
+<figure class:list={["w-full", className]}>
+  <svg
+    viewBox={viewBox}
+    class="schematic w-full h-auto font-mono"
+    role="img"
+    aria-labelledby="schematic-title"
+  >
+    <title id="schematic-title">{t("hero.fig.alt")}</title>
+    <defs>
+      <filter id="schematic-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="5" />
+      </filter>
+    </defs>
+
+    <!-- Vehicle floor: a thin slab with a faint grid. -->
+    <g class="floor">
+      <polygon points={floorSides.front} class="floor-front" />
+      <polygon points={floorSides.side} class="floor-side" />
+      <polygon points={floor.top} class="floor-top" />
+      <g class="floor-grid">{gridLines.map((d) => <path d={d} />)}</g>
+    </g>
+
+    <!-- Soft contact shadows under every box. -->
+    <g class="shadows" filter="url(#schematic-shadow)">
+      {top.map((b) => <polygon points={b.faces.shadow} />)}
+      {validators.map((v) => <polygon points={v.faces.shadow} />)}
+    </g>
+
+    <!-- Cables on the floor, then the bus and its junctions. -->
+    <g class="cables">{drops.map((d) => <path d={d} />)}</g>
+    <path d={path([BUS.from, 0], [BUS.to, 0])} class="bus" data-part="bus" />
+    {junctions.map(([x, y]) => <ellipse cx={x} cy={y} rx="3.5" ry="2.2" class="junction" />)}
+    <text transform={onFloor([325, -12])} text-anchor="middle" class="floor-label">
+      ETHERNET · ITxPT
+    </text>
+
+    <!-- Data packets travel along the cables. -->
+    <g class="packets">
+      {packets.map((p) => <path class="wire-packet" d={p.d} style={`animation-delay:${p.delay}`} />)}
+    </g>
+
+    <!-- Back row: AVL, onboard computer, driver console. -->
+    {
+      top.map((b) => (
+        <g class:list={["dev", !b.own && "dev--integrated"]} data-part={b.kind}>
+          <polygon points={b.faces.side} class="side" />
+          <polygon points={b.faces.front} class="front" />
+          <polygon points={b.faces.top} class="top" />
+          {b.kind === "avl" && (
+            <g class="detail">
+              <polygon points={antenna.base} class="detail-fill" />
+              <path d={antenna.mast} />
+              <circle cx={antenna.head[0]} cy={antenna.head[1]} r="3.2" class="detail-fill" />
+            </g>
+          )}
+          {b.kind === "uce" && (
+            <g class="detail">
+              {vents.map((d) => <path d={d} />)}
+              {leds.map(([x, y], i) => (
+                <circle cx={x} cy={y} r="1.9" class:list={["led", i === 0 && "led--on"]} />
+              ))}
+            </g>
+          )}
+          {b.kind === "console" && <polygon points={screen.glass} class="glass" />}
+          <g transform={b.labelAt}>
+            <text y="-3" text-anchor="middle" class="label">{b.label}</text>
+            <text y="13" text-anchor="middle" class="sub">{b.sub}</text>
+          </g>
+        </g>
+      ))
+    }
+
+    <!-- Front row: validators. -->
+    {
+      validators.map((v) => (
+        <g class="dev" data-part="validators">
+          <polygon points={v.faces.side} class="side" />
+          <polygon points={v.faces.front} class="front" />
+          <polygon points={v.faces.top} class="top" />
+          <polygon points={v.target} class="target" />
+          <polygon points={v.targetInner} class="target" />
+          <g transform={v.labelAt}>
+            <text y="-4" text-anchor="middle" class="label label--small">
+              {t("hero.fig.validator")}
+            </text>
+            <text y="13" text-anchor="middle" class="index">{v.index}</text>
+          </g>
+        </g>
+      ))
+    }
+  </svg>
+
+  <!-- Caption in the site's own type, centred under the drawing:
+       the figure title, then the key to the outlines. -->
+  <figcaption class="mt-4 flex flex-col items-center gap-1.5 text-center">
+    <span class="text-sm font-medium text-muted">{t("hero.fig.caption")}</span>
+    <span class="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-xs text-dim">
+      <span class="flex items-center gap-2">
+        <svg width="18" height="8" aria-hidden="true"
+          ><path d="M0 4 H18" stroke="var(--color-accent)" stroke-width="2"></path></svg
+        >
+        {t("hero.fig.own")}
+      </span>
+      <span class="flex items-center gap-2">
+        <svg width="18" height="8" aria-hidden="true"
+          ><path d="M0 4 H18" stroke="var(--color-dim)" stroke-width="2" stroke-dasharray="4 3"
+          ></path></svg
+        >
+        {t("hero.fig.integrated")}
+      </span>
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  /* Light comes from above: top faces are the brightest, the right-hand
+     sides the darkest. Same recipe as the Expertise layer plates. */
+  .schematic {
+    --tone: var(--color-accent);
+    --top: color-mix(in srgb, var(--tone) 24%, var(--color-bg-2));
+    --front: color-mix(in srgb, var(--tone) 12%, var(--color-bg-2));
+    --side: color-mix(in srgb, var(--tone) 14%, #000);
+    --floor: color-mix(in srgb, var(--color-text) 4%, var(--color-bg-2));
+    --floor-edge: color-mix(in srgb, var(--color-text) 10%, #000);
+    --shadow: rgb(0 0 0 / 0.6);
+  }
+
+  :global(:root[data-theme="light"]) .schematic {
+    --top: color-mix(in srgb, var(--tone) 5%, #fff);
+    --front: color-mix(in srgb, var(--tone) 14%, #fff);
+    --side: color-mix(in srgb, var(--tone) 40%, #fff);
+    --floor: rgb(255 255 255 / 0.75);
+    --floor-edge: color-mix(in srgb, var(--color-text) 12%, #fff);
+    --shadow: rgb(15 23 42 / 0.2);
+  }
+
+  .floor-top {
+    fill: var(--floor);
+    stroke: var(--color-border-strong);
+  }
+  .floor-front,
+  .floor-side {
+    fill: var(--floor-edge);
+  }
+  .floor-grid path {
+    stroke: var(--color-border);
+    fill: none;
+  }
+
+  .shadows polygon {
+    fill: var(--shadow);
+  }
+
+  .cables path {
+    fill: none;
+    stroke: var(--color-border-strong);
+    stroke-width: 1.5;
+  }
+  .bus {
+    fill: none;
+    stroke: var(--color-muted);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .junction {
+    fill: var(--color-bg);
+    stroke: var(--color-muted);
+    stroke-width: 1.2;
+  }
+  .floor-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    fill: var(--color-dim);
+  }
+
+  .packets path {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .dev polygon {
+    stroke: color-mix(in srgb, var(--tone) 65%, transparent);
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+  .dev .top {
+    fill: var(--top);
+  }
+  .dev .front {
+    fill: var(--front);
+  }
+  .dev .side {
+    fill: var(--side);
+  }
+
+  /* Third-party equipment: neutral, with a dashed outline. */
+  .dev--integrated {
+    --tone: var(--color-dim);
+  }
+  .dev--integrated polygon {
+    stroke-dasharray: 4 3;
+  }
+  .dev--integrated .top {
+    fill: color-mix(in srgb, var(--color-text) 6%, var(--color-bg-2));
+  }
+  .dev--integrated .front {
+    fill: color-mix(in srgb, var(--color-text) 3%, var(--color-bg-2));
+  }
+
+  .detail path {
+    fill: none;
+    stroke: color-mix(in srgb, var(--tone) 70%, transparent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+  .detail .detail-fill {
+    fill: var(--color-bg-2);
+    stroke: var(--tone);
+    stroke-dasharray: none;
+  }
+  .led {
+    fill: var(--color-dim);
+  }
+  .led--on {
+    fill: var(--color-green);
+  }
+  .glass {
+    fill: color-mix(in srgb, var(--tone) 30%, #05070d);
+    stroke: var(--tone);
+  }
+  .target {
+    fill: none;
+    stroke: var(--tone) !important;
+    stroke-width: 1.3;
+  }
+
+  .label {
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--color-text);
+  }
+  .label--small {
+    font-size: 10.5px;
+  }
+  .sub {
+    font-size: 9.5px;
+    fill: var(--color-dim);
+  }
+  .index {
+    font-size: 10px;
+    fill: var(--color-accent);
+  }
+</style>

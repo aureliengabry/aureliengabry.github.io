@@ -16,22 +16,28 @@ const {
 } = Astro.props;
 
 const sizeClasses = size === "lg" ? "min-h-14 px-6" : "min-h-12 px-5";
-// Softer one-off shadow — the shared --shadow-raised token was too heavy here.
+// Primary is the filled blue pill; secondary is a hairline outline.
 const variantClasses =
   variant === "primary"
-    ? "bg-raise shadow-[0_6px_16px_rgba(0,0,0,0.1),inset_0_1px_0_var(--color-raise-line)] text-text"
-    : "text-muted bg-transparent";
+    ? "bg-accent-strong text-white border-accent-strong hover:brightness-110"
+    : "text-text border-border-strong hover:bg-tint";
 ---
 
 <a
   href={href}
   class:list={[
-    "inline-flex items-center justify-center rounded-xl border border-border text-sm md:text-base font-bold transition duration-200 hover:-translate-y-0.5",
+    "group inline-flex items-center justify-center gap-2.5 rounded-full border text-sm md:text-base font-medium transition duration-200",
     sizeClasses,
     variantClasses,
     className,
   ]}
 >
   <slot />
-  <span class="text-blue ml-2">{icon}</span>
+  <span
+    class:list={[
+      "transition-transform duration-200 group-hover:translate-x-0.5",
+      variant === "secondary" && "text-accent",
+    ]}
+    aria-hidden="true">{icon}</span
+  >
 </a>

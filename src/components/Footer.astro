@@ -8,35 +8,34 @@ import { getLangFromUrl, useTranslations } from "../i18n/utils";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
+
+const links = [
+  { href: LINKS.github, label: "GitHub", icon: githubIcon },
+  { href: LINKS.linkedin, label: "LinkedIn", icon: linkedinIcon },
+];
 ---
 
 <footer
-  class="max-w-content mx-auto px-6 pt-9 pb-12 border-t border-border flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-dim text-sm"
+  class="max-w-content mx-auto px-6 pt-8 pb-12 border-t border-border flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-sm text-dim"
 >
-  <div class="flex flex-wrap gap-x-6 gap-y-1">
-    <strong class="text-text">{NAME.toUpperCase()}</strong><span
-      >{t("footer.role")}</span
-    >
-  </div>
-  <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
-    <a
-      class="inline-flex items-center gap-1.5 hover:text-text transition duration-200"
-      href={LINKS.github}
-      target="_blank"
-      rel="noopener"
-    >
-      <Icon svg={githubIcon} class="w-4 h-4" />
-      GitHub
-    </a>
-    <a
-      class="inline-flex items-center gap-1.5 hover:text-text transition duration-200"
-      href={LINKS.linkedin}
-      target="_blank"
-      rel="noopener"
-    >
-      <Icon svg={linkedinIcon} class="w-4 h-4" />
-      LinkedIn
-    </a>
-    <span>Python · React · Vue</span><span>© {year}</span>
+  <p>
+    <strong class="font-semibold text-text">{NAME}</strong>
+    <span class="mx-2" aria-hidden="true">·</span>{t("footer.role")}
+  </p>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+    {
+      links.map((link) => (
+        <a
+          class="inline-flex items-center gap-1.5 hover:text-text transition-colors duration-200"
+          href={link.href}
+          target="_blank"
+          rel="noopener"
+        >
+          <Icon svg={link.icon} class="w-4 h-4" />
+          {link.label}
+        </a>
+      ))
+    }
+    <span>© {year}</span>
   </div>
 </footer>

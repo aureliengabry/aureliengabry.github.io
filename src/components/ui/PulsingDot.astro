@@ -1,6 +1,6 @@
 ---
 interface Props {
-  color?: "green" | "blue" | "mint";
+  color?: "green" | "accent";
   class?: string;
 }
 
@@ -8,8 +8,7 @@ const { color = "green", class: className = "" } = Astro.props;
 
 const dotColor: Record<NonNullable<Props["color"]>, string> = {
   green: "bg-green",
-  blue: "bg-blue",
-  mint: "bg-mint",
+  accent: "bg-accent",
 };
 
 const colorClass = dotColor[color];

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Lets Tailwind utilities key off the `.scrolled` class Layout.astro toggles. */
+/* Lets Tailwind utilities key off the `.scrolled` class Header.astro toggles. */
 @custom-variant scrolled (&.scrolled);
 
 /* Same trick, keyed off the `data-theme="light"` attribute. */
@@ -10,104 +10,102 @@
 @custom-variant back-top-visible (&.visible);
 
 /* ---------------------------------------------------------------------------
-   Design tokens (Tailwind generates utilities from these:
-   text-muted, bg-tint, border-border, text-blue, rounded-card, max-w-*, ...)
+   Design tokens: neutral zinc surfaces, one blue accent, rounded shapes.
 --------------------------------------------------------------------------- */
 @theme {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Neutral grotesk for text and headings, with a light italic serif for
+     the one emphasised phrase of a heading (Söhne + Tobias in spirit). */
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --color-bg: #070b12;
-  --color-bg-2: #0b111b;
-  --color-border: rgba(255, 255, 255, 0.18);
-  --color-border-strong: rgba(255, 255, 255, 0.28);
-  --color-text: #f8fafc;
-  --color-soft: #b9c5d5;
-  --color-muted: #9ca8b8;
-  --color-dim: #64748b;
-  --color-blue: #38bdf8;
-  --color-blue-strong: #2563eb;
-  --color-green: #34d399;
+  --color-bg: #09090b;
+  --color-bg-2: #111114;
+  --color-surface: rgba(255, 255, 255, 0.025);
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
+  --color-text: #fafafa;
+  --color-soft: #d4d4d8;
+  --color-muted: #a1a1aa;
+  --color-dim: #8b8b94;
+  /* Text-safe accent, and the stronger blue used for filled buttons. */
+  --color-accent: #60a5fa;
+  --color-accent-strong: #2563eb;
+  --color-green: #4ade80;
+  --color-tint: rgba(255, 255, 255, 0.04);
 
-  /* Frequently used micro-UI colors (tag chips, green pills, terminal dots) */
-  --color-tag: #aab5c4;
-  --color-mint: #9fdcc4;
-  --color-faint: #334155;
-
-  /* Neutral tints with baked-in alpha so they flip lighten/darken per theme. */
-  --color-raise: rgba(255, 255, 255, 0.09);
-  --color-raise-line: rgba(255, 255, 255, 0.06);
-  --color-tint: rgba(255, 255, 255, 0.035);
-
-  --max-width-content: 1240px;
-  --radius-card: 24px;
+  --max-width-content: 1200px;
 
   /* Match the original 950px / 650px breakpoints */
   --breakpoint-md: 59.375rem;
   --breakpoint-sm: 40.625rem;
 
-  /* Letter-spacing steps beyond Tailwind's 6 defaults, named once here
-     instead of scattered as tracking-[...] across every component. */
-  --tracking-label: 0.08em;
-  --tracking-eyebrow: 0.14em;
-  --tracking-loose: 0.12em;
-  --tracking-heading: -0.06em;
-  --tracking-subheading: -0.04em;
-  --tracking-title: -0.045em;
-  --tracking-display: -0.065em;
-  --tracking-stat: -0.07em;
+  --tracking-label: 0.06em;
+  --tracking-heading: -0.022em;
+  --tracking-subheading: -0.012em;
+  --tracking-title: -0.015em;
+  --tracking-display: -0.035em;
 
-  /* Fluid font sizes repeated across files, named once as a shared scale. */
-  --text-h2: clamp(36px, 4.4vw, 58px);
-  --text-stat: clamp(46px, 5vw, 68px);
+  --text-h2: clamp(32px, 3.8vw, 50px);
 
-  /* Line-height steps this design repeats but Tailwind's default scale
-     (none/tight/snug/normal/relaxed/loose) doesn't cover. */
-  --leading-body: 1.75;
-  --leading-body-loose: 1.8;
-  --leading-body-looser: 1.85;
-  --leading-display: 0.9;
-  --leading-heading: 0.95;
-  --leading-heading-tight: 0.98;
-
-  /* Named multi-stop shadows so raised buttons / glass panels reference one
-     token instead of repeating the same rgba string at every call site. */
-  --shadow-raised:
-    0 10px 25px rgba(0, 0, 0, 0.05), inset 0 1px 0 var(--color-raise-line);
-  --shadow-glass:
-    0 10px 10px rgba(0, 0, 0, 0.1), inset 0 1px 0 var(--color-raise-line);
+  --leading-body: 1.7;
+  --leading-body-loose: 1.75;
+  --leading-heading: 1.05;
+  --leading-heading-tight: 1.05;
 }
 
-/* ---------------------------------------------------------------------------
-   Light theme — toggled via the header button (sets data-theme on <html>,
-   see Layout.astro). Dark stays the default.
---------------------------------------------------------------------------- */
-:root[data-theme="light"] {
-  --color-bg: #f5f7fa;
-  --color-bg-2: #ffffff;
-  --color-border: rgba(15, 23, 42, 0.2);
-  --color-border-strong: rgba(15, 23, 42, 0.32);
-  --color-text: #0f172a;
-  --color-soft: #334155;
-  --color-muted: #475569;
-  --color-dim: #5b6b7d;
-  --color-blue: #0369a1;
-  --color-blue-strong: #2563eb;
-  --color-green: #059669;
-  --color-tag: #475569;
-  --color-mint: #047857;
-  --color-faint: #cbd5e1;
+:root {
+  /* Hero wash: same hues as the light version, pushed down to night tones. */
+  --hero-gradient: linear-gradient(
+    45deg,
+    #09090b 0%,
+    #0d0d10 25%,
+    #0a2a31 47%,
+    #10234d 72%,
+    #0e1426 90%,
+    #09090b 100%
+  );
+}
 
-  --color-raise: rgba(15, 23, 42, 0.05);
-  --color-raise-line: rgba(255, 255, 255, 0.6);
-  --color-tint: rgba(15, 23, 42, 0.035);
+:root[data-theme="light"] {
+  --color-bg: #fafafa;
+  --color-bg-2: #ffffff;
+  --color-surface: #ffffff;
+  --color-border: rgba(9, 9, 11, 0.09);
+  --color-border-strong: rgba(9, 9, 11, 0.18);
+  --color-text: #09090b;
+  --color-soft: #27272a;
+  --color-muted: #52525b;
+  --color-dim: #6b6b74;
+  --color-accent: #2563eb;
+  --color-accent-strong: #2563eb;
+  --color-green: #16a34a;
+  --color-tint: rgba(9, 9, 11, 0.035);
+
+
+  --hero-gradient: linear-gradient(
+    45deg,
+    #fffbf4 0%,
+    #fbf6ee 27%,
+    #d0eef2 45%,
+    #cadafa 70%,
+    #e3eaf9 90%,
+    #ffffff 100%
+  );
 }
 
 /* ---------------------------------------------------------------------------
    Named grid templates — grid-template-columns has no themeable scale.
 --------------------------------------------------------------------------- */
-@utility grid-cols-label-value {
-  grid-template-columns: 200px 1fr;
+/* Small caps labels (dates, kinds, places, kickers): the grotesk in
+   semibold capitals, so they read as labels without the mono's "code" look. */
+@utility label-caps {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 @utility grid-cols-timeline {
@@ -115,7 +113,7 @@
 }
 
 /* ------------------------------------------------------------------------- */
-/* Base resets (Tailwind exposes most of these as utilities too)             */
+/* Base                                                                      */
 /* ------------------------------------------------------------------------- */
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
@@ -125,79 +123,106 @@
   }
 
   body {
-    background:
-      radial-gradient(
-        circle at 15% 10%,
-        color-mix(in srgb, var(--color-blue-strong) 12%, transparent),
-        transparent 30%
-      ),
-      radial-gradient(
-        circle at 88% 48%,
-        color-mix(in srgb, var(--color-blue) 7%, transparent),
-        transparent 28%
-      ),
-      var(--color-bg);
+    background: var(--color-bg);
     color: var(--color-text);
+    font-family: var(--font-sans);
     line-height: 1.6;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--color-blue) 28%, transparent);
+    background: color-mix(in srgb, var(--color-accent) 30%, transparent);
     color: var(--color-text);
   }
 
-  /* Every interactive element already has a designed hover state — this is
-     the one rule needed so keyboard focus is just as visible, site-wide. */
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid var(--color-blue);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 }
 
 /* ------------------------------------------------------------------------- */
-/* Effects & animations that cannot be replaced by Tailwind utilities        */
-/* (data-URI textures, pseudo-elements repeated across files, JS states)     */
+/* Components                                                                */
 /* ------------------------------------------------------------------------- */
 @layer components {
-  /* Film-grain overlay — only the data-URI texture stays here, its layout
-     (fixed/inset/z-index/opacity) is inlined as Tailwind classes in Layout.astro. */
-  .noise {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+  /* The one surface style: rounded, hairline border, barely raised. */
+  .card {
+    @apply rounded-2xl border border-border bg-surface;
   }
 
-  /* Glassmorphism surface, reused across ~10 elements. */
-  .glass {
-    background: linear-gradient(to bottom, var(--color-raise), transparent);
-    @apply border border-border shadow-glass backdrop-blur-xl;
+  /* Serif italic emphasis inside headings: `*phrase*` in the copy. Slightly
+     larger, since the serif's x-height is smaller than the grotesk's. */
+  .accent-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.1em;
+    letter-spacing: -0.01em;
   }
 
-  /* Timeline node dot (Education.astro). Scoped to md+ since the rail
-     line it sits on only exists at that breakpoint. */
+  /* Diagonal "lagoon" wash behind the hero (warm → aqua → periwinkle),
+     fading into the page background at the bottom edge. */
+  .hero-glow {
+    background: var(--hero-gradient);
+    mask-image: linear-gradient(to bottom, #000 75%, transparent);
+  }
+
+  /* Timeline node (Education.astro). Scoped to md+ since the rail line it
+     sits on only exists there. */
   @media (min-width: 59.375rem) {
     .timeline-content::before {
-      @apply content-[''] absolute left-[-5px] top-[37px] w-[9px] h-[9px] rounded-full border-2 border-blue bg-bg;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+      @apply content-[''] absolute left-[-5px] top-[37px] w-[9px] h-[9px] rounded-full border-2 border-accent bg-bg;
     }
   }
 
-  /* Scroll-reveal animation, shared by ~11 section elements (JS toggles is-visible). */
+  /* Scroll-reveal animation (JS toggles is-visible). */
   .reveal {
-    @apply opacity-0 translate-y-6 transition duration-700 ease-in-out;
+    @apply opacity-0 translate-y-3 transition duration-500 ease-out;
   }
 
   .reveal.is-visible {
     @apply opacity-100 translate-y-0;
   }
 
-  /* Mobile nav dropdown (Header.astro): needs a nested selector and
-     `!important`, both awkward as inline variants. */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      @apply opacity-100 translate-y-0 transition-none;
+    }
+  }
+
+  /* Mobile nav dropdown (Header.astro). */
   .desktop-nav.mobile-open {
-    @apply absolute top-[72px] left-0 right-0 m-0 flex! flex-col gap-0 p-3 border border-border rounded-[14px] bg-[color-mix(in_srgb,var(--color-bg)_94%,transparent)];
+    @apply absolute top-[68px] left-3 right-3 m-0 flex! flex-col gap-0 p-2 rounded-2xl border border-border bg-bg-2;
   }
 
   .desktop-nav.mobile-open a {
-    @apply p-[13px];
+    @apply p-3 rounded-lg;
+  }
+
+  /* Data packets travelling along the hero schematic's wires: a short dash
+     sliding along the stroke. Hidden when motion is reduced. */
+  .wire-packet {
+    stroke-dasharray: 6 600;
+    stroke-dashoffset: 606;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wire-packet {
+      animation: packet 3.2s linear infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wire-packet {
+      display: none;
+    }
+  }
+}
+
+@keyframes packet {
+  to {
+    stroke-dashoffset: 0;
   }
 }

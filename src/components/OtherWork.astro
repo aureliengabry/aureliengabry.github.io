@@ -7,14 +7,25 @@ import { getLangFromUrl, useTranslations } from "../i18n/utils";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-// Copy lives under `otherWork.cards.<index>.*` in the i18n dictionary.
+// Copy lives under `otherWork.cards.<key>.*` in the i18n dictionary. The
+// featured project spans the full width, image beside the text; the
+// others sit two by two below it. A project without `href` (private code)
+// shows its `status` line instead of a link.
 const projects = [
   {
+    key: 2,
+    image: "/images/projects/tracked.webp",
+    tagCount: 5,
+    featured: true,
+  },
+  {
+    key: 0,
     href: LINKS.formeCoach,
     image: "/images/projects/forme-coach.webp",
     tagCount: 3,
   },
   {
+    key: 1,
     href: LINKS.azeliaPhotographie,
     image: "/images/projects/azelia-photographie.webp",
     tagCount: 4,
@@ -22,60 +33,69 @@ const projects = [
 ];
 ---
 
-<section class="max-w-content mx-auto px-6 py-24 md:py-36">
-  <SectionIntro index="04" i18nKey="otherWork" />
+<section class="max-w-content mx-auto px-6 py-24 md:py-32 scroll-mt-24" id="projects">
+  <SectionIntro i18nKey="otherWork" />
   <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
     {
-      projects.map(({ href, image, tagCount }, i) => {
-        const key = `otherWork.cards.${i}`;
+      projects.map(({ key: index, href, image, tagCount, featured }) => {
+        const key = `otherWork.cards.${index}`;
+        const preview = (
+          <img
+            src={image}
+            alt={t(`${key}.previewAlt`)}
+            width="1200"
+            height="649"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover transition duration-300 group-hover:scale-105"
+          />
+        );
+        const frame = "group block overflow-hidden rounded-xl border border-border aspect-[1200/649]";
         return (
-          <article class="glass min-h-72 p-7 rounded-2xl">
-            <span class="font-mono text-xs tracking-widest text-blue">
-              {t(`${key}.kicker`)}
-            </span>
-            <a
-              class="group mt-8 block rounded-xl overflow-hidden border border-border aspect-[1200/649]"
-              href={href}
-              target="_blank"
-              rel="noopener"
-              aria-label={t(`${key}.title`)}
-            >
-              <img
-                src={image}
-                alt={t(`${key}.previewAlt`)}
-                width="1200"
-                height="649"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover transition duration-300 group-hover:scale-105"
-              />
-            </a>
-            <h3 class="mt-6 mb-2.5 text-3xl tracking-title font-bold">
-              {t(`${key}.title`)}
-            </h3>
-            <p class="text-muted text-base md:text-lg leading-body">
-              {t(`${key}.description`)}
-            </p>
-            <TagList i18nKey={`${key}.tags`} count={tagCount} />
-            <a
-              class="inline-block mt-5 text-text text-xs md:text-sm font-bold hover:text-soft"
-              href={href}
-              target="_blank"
-              rel="noopener"
-            >
-              {t("otherWork.link")} ↗
-            </a>
+          <article
+            class:list={[
+              "card p-5 md:p-6",
+              featured
+                ? "md:col-span-2 md:grid md:grid-cols-[1.15fr_1fr] md:gap-10 md:items-stretch"
+                : "flex flex-col",
+            ]}
+          >
+            {/* Text column grows so the link or status line sits in the
+                bottom-right corner of every card, level across a row. */}
+            <div class:list={["flex flex-1 flex-col", featured && "md:order-2 md:justify-center"]}>
+              <span class="label-caps text-accent">{t(`${key}.kicker`)}</span>
+              {!featured && (
+                <a class={frame + " mt-5"} href={href} target="_blank" rel="noopener" aria-label={t(`${key}.title`)}>
+                  {preview}
+                </a>
+              )}
+              <h3 class="mt-6 mb-2.5 text-2xl md:text-3xl tracking-title font-semibold">
+                {t(`${key}.title`)}
+              </h3>
+              <p class="text-muted text-base md:text-lg leading-body">
+                {t(`${key}.description`)}
+              </p>
+              <TagList i18nKey={`${key}.tags`} count={tagCount} />
+              {href ? (
+                <a
+                  class="mt-auto self-end inline-flex items-center gap-1 pt-6 text-sm font-medium text-accent hover:underline underline-offset-4"
+                  href={href}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {t("otherWork.link")} ↗
+                </a>
+              ) : (
+                <p class="mt-auto self-end inline-flex items-center gap-2 pt-6 text-sm font-medium text-muted">
+                  <span class="size-1.5 rounded-full bg-green" aria-hidden="true" />
+                  {t(`${key}.status`)}
+                </p>
+              )}
+            </div>
+            {featured && <div class={frame + " mt-5 md:mt-0 md:order-1 self-center"}>{preview}</div>}
           </article>
         );
       })
     }
-
-    <div
-      class="glass flex items-center gap-6 p-8 rounded-2xl md:col-span-2"
-      data-reveal
-    >
-      <span class="text-blue text-2xl">→</span>
-      <p class="text-muted text-base md:text-lg">{t("otherWork.note")}</p>
-    </div>
   </div>
 </section>

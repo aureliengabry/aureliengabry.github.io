@@ -1,0 +1,31 @@
+---
+// Renders copy with two light markers:
+// - `*phrase*` marks the emphasised part of a heading, set in the italic
+//   serif (see .accent-serif in global.css);
+// - `**phrase**` puts key facts (figures, names) in bold within body text.
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const parts: { kind: "text" | "em" | "strong"; value: string }[] = [];
+let last = 0;
+for (const m of text.matchAll(/\*\*(.+?)\*\*|\*(.+?)\*/g)) {
+  if (m.index > last) parts.push({ kind: "text", value: text.slice(last, m.index) });
+  parts.push(m[1] !== undefined ? { kind: "strong", value: m[1] } : { kind: "em", value: m[2] });
+  last = m.index + m[0].length;
+}
+if (last < text.length) parts.push({ kind: "text", value: text.slice(last) });
+---
+
+{
+  parts.map((part) =>
+    part.kind === "em" ? (
+      <em class="accent-serif">{part.value}</em>
+    ) : part.kind === "strong" ? (
+      <strong class="font-semibold text-text">{part.value}</strong>
+    ) : (
+      part.value
+    ),
+  )
+}
