@@ -48,6 +48,8 @@ const stack = [
   "FTP",
   "Avahi / Zeroconf",
   "GNSS",
+  "Calypso",
+  "NFC",
   "EEPROM",
   "Watchdog",
   "pytest",
@@ -90,11 +92,14 @@ const stack = [
       <p class="label-caps text-dim sm:ml-auto">{t("selectedWork.entry.dates")}</p>
     </header>
 
-    <p class="mt-6 text-base md:text-lg leading-body text-soft">
-      <Rich text={t("selectedWork.entry.summary")} />
-    </p>
+    <!-- Short paragraphs ("\n" in the copy) rather than one block. -->
+    <div class="mt-6 flex flex-col gap-3 text-base md:text-lg leading-body text-soft">
+      {t("selectedWork.entry.summary").split("\n").map((para) => (
+        <p><Rich text={para} /></p>
+      ))}
+    </div>
 
-    <!-- The four areas as an accordion next to FIG. 1: one open at a time
+    <!-- The four areas as an accordion next to FIG. 1, all closed at first: one open at a time
          (native <details name>), and the open one lights up its equipment
          in the figure. Below lg the figure comes first. -->
     <div class="mt-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-x-12 gap-y-8">
@@ -111,10 +116,9 @@ const stack = [
 
         <div class="border-b border-border">
           {
-            cards.map((card, i) => (
+            cards.map((card) => (
               <details
                 name="work-areas"
-                open={i === 0}
                 class="work-area group border-t border-border"
                 data-parts={card.parts.join(" ") || undefined}
               >

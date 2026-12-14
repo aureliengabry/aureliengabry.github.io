@@ -11,7 +11,7 @@ export const ui = {
   en: {
     "seo.title": "Embedded Linux Software Engineer",
     "seo.description":
-      "Embedded Linux software engineer in Besançon, France, with 5 years of Python experience. I build the onboard software for the new bus and tram ticketing system of Île-de-France Mobilités (Paris region). Open to permanent roles and freelance missions.",
+      "Embedded Linux software engineer in Besançon, France, with 5+ years in Python and React. I build the onboard software for the new bus and tram ticketing system of Île-de-France Mobilités (Paris region). Open to permanent roles and freelance missions.",
     "nav.work": "Experience",
     "nav.expertise": "Expertise",
     "nav.education": "Education",
@@ -26,7 +26,7 @@ export const ui = {
     "hero.lead1Pre": "",
     "hero.lead1Tech": "Embedded Linux software",
     "hero.lead1Post":
-      " engineer, 5\u00a0years of Python on ARM.",
+      " engineer, 5+\u00a0years in Python and React.",
     "hero.lead2": "I develop software for embedded devices, where reliability, robustness and performance are essential to meet clients' requirements.",
     "hero.lead3": "I like to grasp the system as a whole: from the low level, close to the hardware, up to supervision and maintenance interfaces.",
     "hero.actionPrimary": "See my work",
@@ -61,8 +61,8 @@ export const ui = {
     "selectedWork.entry.role": "Embedded Linux Software Engineer",
     "selectedWork.entry.context": "Île-de-France Mobilités (IDFM) ticketing",
     "selectedWork.entry.summary":
-      "Since 2021, I've been building the onboard software for the new bus and tram ticketing system of **Île-de-France Mobilités** (Paris region), deployed across **around fifty transport operators**: the validators, the onboard computer (UCE) and the driver console, along with the web tools used to run them. The project is in a pilot phase. Once in production, it will have to handle **more than a million ticket validations a day** across **more than 30,000 devices**. In a team of **about ten developers**, I work on both the embedded and the web side, within a microservices architecture. I also take part in the integration phases at the client's sites, and in costing the changes the client requests.",
-    "selectedWork.highlights": "From design to the pilot phase, *here are a few highlights:*",
+      "Since 2021, I've been building the onboard software for the new bus and tram ticketing system of **Île-de-France Mobilités** (Paris region), deployed across **around fifty transport operators**: the validators, the onboard computer (UCE) and the driver console, along with the web tools used to run them.\nThe project is in a pilot phase. Once in production, it will have to handle **more than a million ticket validations a day** across **more than 30,000 devices**.\nIn a team of **about ten developers**, I work on both the embedded and the web side, within a microservices architecture. I also take part in the integration phases at the client's sites, and in costing the changes the client requests.",
+    "selectedWork.highlights": "From design to the pilot phase, *here are a few highlights I contributed to:*",
     "selectedWork.parts.uce": "UCE",
     "selectedWork.parts.console": "Console",
     "selectedWork.parts.validators": "Validators",
@@ -74,17 +74,17 @@ export const ui = {
     "selectedWork.entry.cards.0.stat2": "−3–4 min",
     "selectedWork.entry.cards.0.statLabel2": "on install time, a second client requirement",
     "selectedWork.entry.cards.0.text":
-      "**Faster boot** through a review of technical choices and libraries: Falcon instead of Flask, unused imports removed, JSON configuration instead of YAML.\n**Faster install** with Docker images on slim bases, stripped of unneeded libraries, and installation run in parallel: 140 MB saved along the way on the total archive size.",
+      "**Faster boot** by slimming down the application: lighter libraries and only what is needed loaded at start.\n**Faster install** by optimising the Docker images and parallelising the installation, saving 140 MB on the archive.",
     "selectedWork.entry.cards.1.kicker": "Reliability",
     "selectedWork.entry.cards.1.stat": "Race condition",
     "selectedWork.entry.cards.1.statLabel": "behind a memory leak on validators left running",
     "selectedWork.entry.cards.1.text":
-      "**Memory leak** that eventually filled the RAM, traced with tracemalloc, objgraph and /⁠proc/⁠<pid>/⁠smaps, then fixed by synchronising concurrent access to a shared resource.\n**Hardware and software watchdog** set up on the validators for robustness: the application restarts automatically if it hangs.",
+      "**Memory leak** that eventually filled the RAM, profiled back to its cause, then fixed by synchronising concurrent access.\n**Hardware and software watchdog** set up on the validators for robustness: the application restarts automatically if it hangs.",
     "selectedWork.entry.cards.2.kicker": "Integration",
-    "selectedWork.entry.cards.2.stat": "3 vehicle location systems (AVL)",
-    "selectedWork.entry.cards.2.statLabel": "integrated following the ITxPT standard",
+    "selectedWork.entry.cards.2.stat": "3 AVLs",
+    "selectedWork.entry.cards.2.statLabel": "three different models, compliant with the ITxPT standard",
     "selectedWork.entry.cards.2.text":
-      "**AVL side:** vehicle position and journey data retrieved, then tests on the real devices at the client's site.\n**Ticketing side:** the contactless card reading module (**Calypso, NFC, SAM**), built by another team, added to the validator application.",
+      "**AVL side:** handling the interactions with the vehicle's AVL (automatic vehicle location system), which provides its position and journey data. Each model was tested on the real devices at the client's site.\n**Ticketing side:** the contactless card reading module integrated into the validators.",
     "selectedWork.entry.cards.3.kicker": "Testing",
     "selectedWork.entry.cards.3.stat": "1 container",
     "selectedWork.entry.cards.3.statLabel": "per device or microservice, to test the whole chain in Docker",
@@ -205,7 +205,7 @@ export const ui = {
   fr: {
     "seo.title": "Ingénieur logiciel embarqué Linux",
     "seo.description":
-      "Ingénieur logiciel embarqué Linux à Besançon, 5 ans d'expérience en Python. Je développe le logiciel embarqué de la nouvelle billettique des bus et tramways d'Île-de-France Mobilités. Ouvert aux CDI et aux missions freelance.",
+      "Ingénieur logiciel embarqué Linux à Besançon, plus de 5 ans en Python et React. Je développe le logiciel embarqué de la nouvelle billettique des bus et tramways d'Île-de-France Mobilités. Ouvert aux CDI et aux missions freelance.",
     "nav.work": "Expérience",
     "nav.expertise": "Expertise",
     "nav.education": "Formation",
@@ -220,7 +220,7 @@ export const ui = {
     "hero.lead1Pre": "Ingénieur ",
     "hero.lead1Tech": "logiciel embarqué Linux",
     "hero.lead1Post":
-      ", 5\u00a0ans d'expérience en Python sur ARM.",
+      ", +5\u00a0ans en Python et React.",
     "hero.lead2": "Je développe du logiciel pour des équipements embarqués, où la fiabilité, la robustesse et la performance sont essentielles pour répondre aux exigences des clients.",
     "hero.lead3": "J'aime appréhender le système dans son ensemble : du bas niveau, au plus près du matériel, jusqu'aux interfaces de supervision et de maintenance.",
     "hero.actionPrimary": "Voir mon parcours",
@@ -255,8 +255,8 @@ export const ui = {
     "selectedWork.entry.role": "Ingénieur logiciel embarqué Linux",
     "selectedWork.entry.context": "Billettique Île-de-France Mobilités (IDFM)",
     "selectedWork.entry.summary":
-      "Depuis 2021, je développe le logiciel embarqué de la nouvelle billettique des bus et tramways d'**Île-de-France Mobilités**, déployée chez **une cinquantaine de transporteurs** : les valideurs, l'unité centrale embarquée (UCE) et le pupitre du conducteur, ainsi que les outils web qui servent à les piloter. Le projet est en phase pilote. Une fois en production, il devra traiter **plus d'un million de validations par jour** sur **plus de 30\u00a0000 appareils**. Au sein d'une équipe d'**une dizaine de développeurs**, j'interviens sur l'embarqué comme sur le web, dans une architecture en micro-services. Je participe aussi aux phases d'intégration chez le client, ainsi qu'au chiffrage des évolutions qu'il demande.",
-    "selectedWork.highlights": "De la conception à la phase pilote, *voici quelques temps forts\u00a0:*",
+      "Depuis 2021, je développe le logiciel embarqué de la nouvelle billettique des bus et tramways d'**Île-de-France Mobilités**, déployée chez **une cinquantaine de transporteurs** : les valideurs, l'unité centrale embarquée (UCE) et le pupitre du conducteur, ainsi que les outils web qui servent à les piloter.\nLe projet est en phase pilote. Une fois en production, il devra traiter **plus d'un million de validations par jour** sur **plus de 30\u00a0000 appareils**.\nAu sein d'une équipe d'**une dizaine de développeurs**, j'interviens sur l'embarqué comme sur le web, dans une architecture en micro-services. Je participe aussi aux phases d'intégration chez le client, ainsi qu'au chiffrage des évolutions qu'il demande.",
+    "selectedWork.highlights": "De la conception à la phase pilote, *voici quelques temps forts auxquels j'ai contribué\u00a0:*",
     "selectedWork.parts.uce": "UCE",
     "selectedWork.parts.console": "Pupitre",
     "selectedWork.parts.validators": "Valideurs",
@@ -268,17 +268,17 @@ export const ui = {
     "selectedWork.entry.cards.0.stat2": "−3 à 4 min",
     "selectedWork.entry.cards.0.statLabel2": "sur le temps d'installation, une seconde exigence du client",
     "selectedWork.entry.cards.0.text":
-      "**Démarrage accéléré** par une revue des choix techniques et des bibliothèques utilisées : Falcon à la place de Flask, suppression des imports inutiles, configuration en JSON au lieu de YAML.\n**Installation accélérée** avec des images Docker sur bases slim, débarrassées des bibliothèques inutiles, et une installation lancée en parallèle : 140 Mo gagnés au passage sur la taille totale de l'archive.",
+      "**Démarrage accéléré** en allégeant l'application : bibliothèques plus légères et chargement réduit au strict nécessaire.\n**Installation accélérée** en optimisant les images Docker et en parallélisant l'installation, avec 140 Mo gagnés sur l'archive.",
     "selectedWork.entry.cards.1.kicker": "Fiabilité",
     "selectedWork.entry.cards.1.stat": "Race condition",
     "selectedWork.entry.cards.1.statLabel": "à l'origine d'une fuite mémoire sur les valideurs allumés en continu",
     "selectedWork.entry.cards.1.text":
-      "**Fuite mémoire** qui finissait par saturer la RAM, tracée avec tracemalloc, objgraph et /⁠proc/⁠<pid>/⁠smaps, puis corrigée en synchronisant les accès concurrents à une ressource partagée.\n**Watchdog matériel et logiciel** mis en place sur les valideurs pour gagner en robustesse : l'application redémarre automatiquement en cas de blocage.",
+      "**Fuite mémoire** qui finissait par saturer la RAM, remontée par profilage jusqu'à sa cause, puis corrigée en synchronisant les accès concurrents.\n**Watchdog matériel et logiciel** mis en place sur les valideurs pour gagner en robustesse : l'application redémarre automatiquement en cas de blocage.",
     "selectedWork.entry.cards.2.kicker": "Intégration",
-    "selectedWork.entry.cards.2.stat": "3 systèmes d'aide à l'exploitation (SAE)",
-    "selectedWork.entry.cards.2.statLabel": "intégrés selon la norme ITxPT",
+    "selectedWork.entry.cards.2.stat": "3 SAE",
+    "selectedWork.entry.cards.2.statLabel": "trois modèles différents, conformes à la norme ITxPT",
     "selectedWork.entry.cards.2.text":
-      "**Côté SAE :** récupération de la position du véhicule et des données de course, puis tests sur les vrais équipements, chez le client.\n**Côté billettique :** ajout dans l'application des valideurs du module de lecture sans contact (**Calypso, NFC, SAM**), développé par une autre équipe.",
+      "**Côté SAE :** gestion des interactions avec le système d'aide à l'exploitation (SAE), qui fournit la position du véhicule et les données de course. Chaque modèle a été testé sur les vrais équipements, chez le client.\n**Côté billettique :** intégration du module de lecture des cartes sans contact dans les valideurs.",
     "selectedWork.entry.cards.3.kicker": "Tests",
     "selectedWork.entry.cards.3.stat": "1 conteneur",
     "selectedWork.entry.cards.3.statLabel": "par équipement ou micro-service, pour tester toute la chaîne sous Docker",
