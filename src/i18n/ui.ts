@@ -39,7 +39,7 @@ export const ui = {
     "hero.fig.console": "CONSOLE",
     "hero.fig.validator": "VALIDATOR",
     "expertise.label": "EXPERTISE",
-    "expertise.heading": "From embedded software to *web interfaces.*",
+    "expertise.heading": "From embedded *to the web.*",
     "expertise.description":
       "On a single project, I can work at every level of the stack: from hardware access to the embedded Python services that integrate the APIs and databases, up to the user interface. When a bug shows up, I can follow it end to end.",
     "expertise.layers.0": "Web interfaces",
@@ -228,7 +228,7 @@ export const ui = {
     "hero.fig.console": "PUPITRE",
     "hero.fig.validator": "VALIDEUR",
     "expertise.label": "EXPERTISE",
-    "expertise.heading": "Du logiciel embarqué jusqu'aux *interfaces web.*",
+    "expertise.heading": "De l'embarqué *au web.*",
     "expertise.description":
       "Sur un même projet, je peux intervenir à tous les étages de la stack : de l'accès au matériel aux services embarqués en Python qui intègrent les API et les bases de données, jusqu'à l'interface utilisateur. Quand un bug survient, je peux le suivre de bout en bout.",
     "expertise.layers.0": "Interfaces web",
