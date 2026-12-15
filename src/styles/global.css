@@ -5,6 +5,7 @@
 
 /* Same trick, keyed off the `data-theme="light"` attribute. */
 @custom-variant theme-light (:root[data-theme="light"] &);
+@custom-variant theme-dark (:root:not([data-theme="light"]) &);
 
 /* Same trick, keyed off the back-to-top button's `.visible` class. */
 @custom-variant back-top-visible (&.visible);
