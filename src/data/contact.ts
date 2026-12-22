@@ -40,8 +40,7 @@ export const BOOKING = {
 export const TWITTER_HANDLE = "@aureliengabry";
 
 export const LINKS = {
-  azeliaPhotographie: "https://azelia-photographie.cloud/",
-  formeCoach: "https://coaching-website.aureliengabry.workers.dev/",
+  formeCoach: "https://formecoach.com/",
   github: "https://github.com/aureliengabry",
   linkedin: "https://www.linkedin.com/in/aurelien-gabry",
 };
