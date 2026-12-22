@@ -1,6 +1,10 @@
 ---
 import SectionIntro from "./ui/SectionIntro.astro";
 import TagList from "./ui/TagList.astro";
+import SiteGallery from "./ui/SiteGallery.astro";
+import Icon from "./ui/Icon.astro";
+import arrowRight from "../icons/arrow-right.svg?raw";
+import arrowUpRight from "../icons/arrow-up-right.svg?raw";
 import { LINKS } from "../data/contact";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
@@ -10,7 +14,9 @@ const t = useTranslations(lang);
 // Copy lives under `otherWork.cards.<key>.*` in the i18n dictionary. The
 // featured project spans the full width, image beside the text; the
 // others sit two by two below it. A project without `href` (private code)
-// shows its `status` line instead of a link.
+// shows its `status` line instead of a link. A site that is no longer online
+// is labelled as archived and keeps a `gallery` of full-page captures
+// (desktop / mobile) in place of the link.
 const projects = [
   {
     key: 2,
@@ -26,8 +32,11 @@ const projects = [
   },
   {
     key: 1,
-    href: LINKS.azeliaPhotographie,
     image: "/images/projects/azelia-photographie.webp",
+    gallery: ["home", "prestations", "contact"].map((page) => ({
+      desktop: `/images/projects/azelia/${page}-desktop.webp`,
+      mobile: `/images/projects/azelia/${page}-mobile.webp`,
+    })),
     tagCount: 4,
   },
 ];
@@ -37,8 +46,9 @@ const projects = [
   <SectionIntro i18nKey="otherWork" />
   <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
     {
-      projects.map(({ key: index, href, image, tagCount, featured }) => {
+      projects.map(({ key: index, href, image, gallery, tagCount, featured }) => {
         const key = `otherWork.cards.${index}`;
+        const galleryId = gallery && `gallery-${index}`;
         const preview = (
           <img
             src={image}
@@ -64,11 +74,21 @@ const projects = [
                 bottom-right corner of every card, level across a row. */}
             <div class:list={["flex flex-1 flex-col", featured && "md:order-2 md:justify-center"]}>
               <span class="label-caps text-accent">{t(`${key}.kicker`)}</span>
-              {!featured && (
-                <a class={frame + " mt-5"} href={href} target="_blank" rel="noopener" aria-label={t(`${key}.title`)}>
-                  {preview}
-                </a>
-              )}
+              {!featured &&
+                (galleryId ? (
+                  <button
+                    type="button"
+                    class={frame + " mt-5 w-full cursor-zoom-in"}
+                    data-gallery-open={galleryId}
+                    aria-label={t("otherWork.gallery.open") + " · " + t(`${key}.title`)}
+                  >
+                    {preview}
+                  </button>
+                ) : (
+                  <a class={frame + " mt-5"} href={href} target="_blank" rel="noopener" aria-label={t(`${key}.title`)}>
+                    {preview}
+                  </a>
+                ))}
               <h3 class="mt-6 mb-2.5 text-2xl md:text-3xl tracking-title font-semibold">
                 {t(`${key}.title`)}
               </h3>
@@ -76,14 +96,30 @@ const projects = [
                 {t(`${key}.description`)}
               </p>
               <TagList i18nKey={`${key}.tags`} count={tagCount} />
-              {href ? (
+              {galleryId ? (
+                <div class="mt-auto self-end flex flex-wrap items-center justify-end gap-x-4 gap-y-2 pt-6 text-sm font-medium">
+                  <span class="inline-flex items-center gap-2 text-muted">
+                    <span class="size-1.5 rounded-full bg-dim" aria-hidden="true" />
+                    {t("otherWork.gallery.archived")}
+                  </span>
+                  <button
+                    type="button"
+                    class="inline-flex items-center gap-1.5 text-accent hover:underline underline-offset-4"
+                    data-gallery-open={galleryId}
+                  >
+                    {t("otherWork.gallery.open")}
+                    <Icon svg={arrowRight} class="size-3.5" />
+                  </button>
+                </div>
+              ) : href ? (
                 <a
-                  class="mt-auto self-end inline-flex items-center gap-1 pt-6 text-sm font-medium text-accent hover:underline underline-offset-4"
+                  class="mt-auto self-end inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-accent hover:underline underline-offset-4"
                   href={href}
                   target="_blank"
                   rel="noopener"
                 >
-                  {t("otherWork.link")} ↗
+                  {t("otherWork.link")}
+                  <Icon svg={arrowUpRight} class="size-3.5" />
                 </a>
               ) : (
                 <p class="mt-auto self-end inline-flex items-center gap-2 pt-6 text-sm font-medium text-muted">
@@ -93,9 +129,18 @@ const projects = [
               )}
             </div>
             {featured && <div class={frame + " mt-5 md:mt-0 md:order-1 self-center"}>{preview}</div>}
+            {galleryId && (
+              <SiteGallery
+                id={galleryId}
+                title={t(`${key}.title`)}
+                note={t("otherWork.gallery.note")}
+                pages={gallery.map((shots, i) => ({ label: t(`${key}.pages.${i}`), ...shots }))}
+              />
+            )}
           </article>
         );
       })
     }
   </div>
 </section>
+
